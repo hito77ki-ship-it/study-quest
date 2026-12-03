@@ -126,9 +126,8 @@ nav.scrolled{
 .nav-updates{font-size:12px;color:var(--ink3);letter-spacing:.04em;padding:6px 12px;border-radius:100px;border:1px solid var(--border);transition:color .2s,border-color .2s;}
 .nav-updates:hover{color:var(--green);border-color:rgba(140,198,63,.4);}
 .hero .hero-updates{display:none}
-.hero-updates:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:400px){
-  .hero .hero-updates{display:flex;width:fit-content;max-width:100%;min-height:44px;margin:0 0 8px}
+  .hero .hero-updates{display:inline-flex;}
   nav{padding:0 12px;}
   .nav-updates{display:none;}
   .nav-inner{gap:6px;}
@@ -136,73 +135,28 @@ nav.scrolled{
   .nav-logo .s{font-size:14px;}
   .nav-right{gap:6px;}
   .theme-btn{display:none;}
-  .lp-search-btn{width:36px;height:36px;padding:0;justify-content:center;font-size:0;}
+  .lp-search-btn{width:44px;height:44px;padding:0;justify-content:center;font-size:0;}
   .nav-cta{white-space:nowrap;padding:9px 11px;font-size:12px;}
 }
 
 /* ─── HERO ─── */
-.hero{
-  min-height:100svh;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  padding:104px 24px 0;
-  background:var(--bg);
-  position:relative;
-  overflow:hidden;
-}
-.hero>*{position:relative;z-index:1;}
 /* スクロールフェードイン強化 */
 .fi{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.25,1,.5,1),transform .7s cubic-bezier(.25,1,.5,1);}
 .fi.vis{opacity:1;transform:translateY(0);}
 /* カウントアップ */
 .stat-n{transition:color .3s;}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:12px;font-weight:700;letter-spacing:.08em;
-  color:var(--green-dark);
-  margin-bottom:20px;
-}
-.hero h1{
-  font-family:'M PLUS 1',sans-serif;
-  font-size:clamp(40px,6vw,72px);font-weight:700;
-  color:var(--ink);
-  line-height:1.18;letter-spacing:-.04em;
-  margin-bottom:24px;
-  max-width:760px;
-}
-.hero h1 span{color:var(--green-dark);}
-.hero-sub{
-  font-size:clamp(15px,2vw,18px);
-  color:var(--ink2);
-  max-width:560px;margin:0 auto 32px;
-  line-height:1.9;font-weight:400;
-}
-.btn-hero{
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--green);color:#fff;
-  font-size:16px;font-weight:700;letter-spacing:.02em;
-  padding:17px 30px;border-radius:8px;
-  box-shadow:none;
-  transition:background .2s,transform .2s;
-  margin-bottom:18px;
-}
-.btn-hero:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:none;}
-.hero-meta{
-  font-size:12px;color:var(--ink3);
-  margin:0 0 56px;
-  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
-  list-style:none;
-}
-.hero-meta li::before{content:'✓';margin-right:5px;color:var(--green-dark);}
-.hero-secondary{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;font-weight:700;border-bottom:1px solid var(--green);padding:0 2px 4px;margin-bottom:28px;}
-.hero-secondary:hover{color:var(--green-dark);}
-.blog-hero-paths{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:12px;width:min(100%,540px);margin:8px auto 0;text-align:left;}
-.blog-hero-path{display:block;padding:16px 18px;border:1px solid var(--border);background:var(--card-bg);border-radius:var(--r);color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s;}
-.blog-hero-path:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.1);}
-.blog-hero-path-kicker{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;color:var(--green-dark);margin-bottom:5px;}
-.blog-hero-path-title{display:block;font-size:15px;font-weight:700;line-height:1.45;}
-.blog-hero-path-copy{display:block;font-size:12px;line-height:1.65;color:var(--ink3);margin-top:3px;}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;}
+.btn-hero,.hero-secondary{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-weight:700;}
+.btn-hero{font-size:16px;}
+.hero-secondary{color:var(--ink2);font-size:14px;text-decoration:underline;text-underline-offset:4px;}
+.hero-secondary:hover{color:var(--ink);}
+.btn-hero:focus-visible,.hero-secondary:focus-visible,.blog-hero-path:focus-visible{outline:2px solid var(--ink);outline-offset:4px;}
+.blog-hero-paths{display:grid;gap:10px;min-width:0;margin:0;}
+.blog-hero-path{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 16px;border:1px solid var(--border);background:var(--card-bg);border-radius:var(--r);color:var(--ink);}
+.blog-hero-path:hover{border-color:var(--green);}
+.blog-hero-path-title{font-size:16px;font-weight:700;line-height:1.45;}
+.blog-hero-path-copy{grid-column:1;font-size:14px;line-height:1.55;color:var(--ink2);}
+.blog-hero-path-arrow{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--green-dark);}
 
 /* ─── PHONE MOCKUPS ─── */
 .phones{
@@ -257,7 +211,6 @@ nav.scrolled{
 @media(max-width:660px){
   .ph.side{display:none;}
   .ph.main .pf{width:200px;}
-  .blog-hero-paths{grid-template-columns:1fr;max-width:340px;}
 }
 
 /* ─── STATS ─── */
@@ -537,6 +490,7 @@ nav.scrolled{
 .updates-controls button:active{transform:translate(0,0);box-shadow:none;}
 .updates-controls button:focus-visible,#updates-heading:focus-visible{outline:2px solid var(--green);outline-offset:4px;}
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
   .updates-controls button{transition:none;}
 }
 .update-item{padding:12px 0;border-bottom:1px solid var(--border);}
@@ -881,7 +835,7 @@ details summary:active{background:var(--light);}
 .nav-cta,.app-cta a{transition:opacity 100ms ease;}
 .nav-cta:active,.app-cta a:active{transform:none;opacity:.75;}
 }
-@media(prefers-reduced-transparency:reduce){nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}}
+
 
 /* ─── DARK MODE DIGITAL / STUDY QUEST FIELD SYSTEM ─── */
 :root,
@@ -915,7 +869,11 @@ nav.scrolled{
   box-shadow:none;
 }
 [data-theme="dark"] nav.scrolled{background:rgba(8,11,9,.92);}
+@media(prefers-reduced-transparency:reduce){
+  nav,nav.scrolled,[data-theme="dark"] nav.scrolled{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;}
+}
 .nav-inner{max-width:none;height:70px;}
+.nav-cta,.nav-updates{min-height:44px;align-content:center;}
 .nav-logo{font-size:12px;letter-spacing:.2em;}
 .nav-logo .s{font-size:15px;color:var(--green);}
 .theme-btn{display:none;}
@@ -927,7 +885,7 @@ nav.scrolled{
 }
 .nav-cta:hover{background:#E2FF95;transform:translate(2px,2px);box-shadow:2px 2px 0 #33431B;}
 .lp-search-btn{
-  position:relative;isolation:isolate;overflow:hidden;border-radius:999px;
+  min-height:44px;position:relative;isolation:isolate;overflow:hidden;border-radius:999px;
   transition:transform .15s steps(2,end),border-color .15s,color .15s,box-shadow .15s !important;
 }
 .lp-search-btn::before{
@@ -954,30 +912,23 @@ nav.scrolled{
 .lp-search-btn:focus-visible,.nav-updates:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
 
 .hero{
-  display:grid;grid-template-columns:minmax(0,5fr) minmax(360px,4fr);
-  align-items:center;justify-content:stretch;text-align:left;
-  min-height:760px;padding:112px max(24px,calc((100vw - 1240px)/2)) 50px;
-  background:transparent;border-bottom:1px solid var(--border);overflow:visible;
+  position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);
+  align-items:start;gap:24px clamp(24px,5vw,72px);
+  padding:clamp(104px,10vw,134px) max(24px,calc((100vw - 1120px)/2)) clamp(30px,5vw,54px);
+  background:transparent;border-bottom:1px solid var(--border);
 }
-.hero::before{
-  content:'STUDY QUEST / BUILD 26.08';position:absolute;top:98px;right:max(24px,calc((100vw - 1240px)/2));
-  color:var(--ink3);font:10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;writing-mode:vertical-rl;
+.hero-copy{min-width:0;}
+.hero h1{
+  font-family:'M PLUS 1',sans-serif;font-weight:700;
+  font-size:clamp(34px,4.3vw,58px);line-height:1.18;letter-spacing:-.035em;
+  color:var(--ink);margin:0 0 12px;
 }
-.hero-copy{position:relative;z-index:2;padding:42px 0 78px;max-width:670px;}
-.hero-eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.14em;margin-bottom:28px;}
-.hero h1{max-width:680px;font-size:clamp(48px,6vw,88px);line-height:1.04;letter-spacing:-.07em;margin-bottom:28px;}
-.hero h1 span{color:var(--green);}
-.hero-sub{max-width:500px;margin:0 0 34px;font-size:16px;line-height:2;color:var(--ink2);}
+.hero-sub{max-width:38em;margin:0 0 18px;font-size:16px;line-height:1.7;color:var(--ink2);}
 .btn-hero{
-  gap:18px;border:1px solid var(--green);border-radius:0;padding:16px 19px;
-  background:var(--green);color:#0A0D09;box-shadow:7px 7px 0 #35431D;
-  transition:transform .15s steps(2,end),box-shadow .15s steps(2,end),background .15s;
+  padding:10px 16px;border:1px solid var(--green);border-radius:6px;
+  background:var(--green);color:#0A0D09;
 }
-.btn-hero span{font:20px/1 ui-monospace,monospace;}
-.btn-hero:hover{background:#E2FF95;transform:translate(4px,4px) rotate(-1deg);box-shadow:3px 3px 0 #35431D;}
-.hero-meta{justify-content:flex-start;margin:4px 0 0;gap:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.03em;}
-.hero-meta li{border-left:1px solid var(--border);padding-left:10px;}
-.hero-meta li::before{display:none;}
+.btn-hero:hover{background:#E2FF95;color:#0A0D09;}
 .hero-field-note{position:absolute;right:28px;bottom:16px;display:flex;align-items:flex-start;gap:32px;}
 .hero-stamp{display:inline-block;border:1px solid var(--green);padding:6px 8px;color:var(--green);font:700 10px/1 ui-monospace,monospace;letter-spacing:.08em;transform:rotate(-3deg);}
 .hero-annotation{position:relative;display:block;color:#DCE6D3;font-family:cursive;font-size:13px;transform:rotate(-7deg);white-space:nowrap;}
@@ -1005,7 +956,7 @@ section{position:relative;}
 .feat-n,.feat-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}.feat-tag{border-radius:0;color:var(--green);background:transparent;border:1px solid rgba(200,255,69,.4);}
 .feat-title{font-size:23px;letter-spacing:-.03em;}.feat-desc{font-size:14px;color:var(--ink2);}
 
-#articles{background:transparent !important;padding:130px max(24px,calc((100vw - 1120px)/2)) !important;border-bottom:1px solid var(--border);}
+#articles{background:transparent !important;padding:clamp(40px,6vw,76px) max(24px,calc((100vw - 1120px)/2)) 130px !important;scroll-margin-top:72px;border-bottom:1px solid var(--border);}
 #articles > div{max-width:none !important;}
 #articles > div > div:first-child{text-align:left !important;margin:0 0 52px !important;padding-left:18px;border-left:3px solid var(--green);}
 #articles .articles-feature-links{justify-content:start;grid-template-columns:260px 220px;}
@@ -1157,11 +1108,15 @@ footer{background:#080B09;border-top:1px solid var(--border);padding:42px max(24
 }
 
 @media(max-width:800px){
-  .hero{display:block;min-height:0;padding-top:122px;}.hero::before{display:none;}.hero-copy{padding-bottom:36px;}.hero h1{font-size:clamp(44px,12vw,64px);}.hero-field-note{position:relative;right:auto;bottom:auto;margin-top:36px;}.phones{box-sizing:border-box;width:calc(100% + 24px);margin:0 -24px -30px 0;padding-top:18px;transform-origin:right bottom;}.ph.main .pf{width:220px;}.features-grid{grid-template-columns:1fr;gap:46px;}.feat:nth-child(2),.feat:nth-child(3),.jobs-cat:nth-child(even){margin-top:0;margin-left:0;}.showcase-inner{grid-template-columns:1fr;gap:58px;}.showcase-phone-wrap{transform:translateX(0) rotate(-3deg);}.benefit-list,.rm-grid,.faq-inner,.updates-inner,.founder-inner{margin-left:0;}.cta{padding-top:100px;padding-bottom:100px;}.hero-annotation{display:none;}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:92px;}.hero h1{font-size:clamp(30px,6.4vw,42px);}
+  .hero-field-note{position:relative;right:auto;bottom:auto;margin-top:36px;}.phones{box-sizing:border-box;width:calc(100% + 24px);margin:0 -24px -30px 0;padding-top:18px;transform-origin:right bottom;}.ph.main .pf{width:220px;}.features-grid{grid-template-columns:1fr;gap:46px;}.feat:nth-child(2),.feat:nth-child(3),.jobs-cat:nth-child(even){margin-top:0;margin-left:0;}.showcase-inner{grid-template-columns:1fr;gap:58px;}.showcase-phone-wrap{transform:translateX(0) rotate(-3deg);}.benefit-list,.rm-grid,.faq-inner,.updates-inner,.founder-inner{margin-left:0;}.cta{padding-top:100px;padding-bottom:100px;}.hero-annotation{display:none;}
   #articles .articles-feature-links{grid-template-columns:repeat(2,minmax(0,1fr));}
   #articles .articles-feature-links a{min-width:0;}
 }
 @media(max-width:640px){
+  .hero{gap:18px;padding:84px 20px 28px;}
+  .hero-sub{font-size:15px;margin-bottom:14px;}
+  .hero-actions{row-gap:4px;}
   #articles .articles-feature-links{grid-template-columns:minmax(0,1fr);justify-content:stretch;width:100%;}
   #articles .lp-thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
   #articles .lp-thumb-grid-single{grid-template-columns:minmax(0,100%) !important;max-width:260px;}
@@ -1169,7 +1124,9 @@ footer{background:#080B09;border-top:1px solid var(--border);padding:42px max(24
   .lp-thumb-card .lp-card-title{font-size:11px;}
 }
 @media(max-width:400px){
-  .lp-search-btn{width:36px;height:36px;padding:0;justify-content:center;font-size:0 !important;}
+  .hero-actions{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;}
+  .btn-hero{grid-column:1 / -1;}
+  .lp-search-btn{width:44px;height:44px;padding:0;justify-content:center;font-size:0 !important;}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8524998392329204"
@@ -1197,41 +1154,37 @@ footer{background:#080B09;border-top:1px solid var(--border);padding:42px max(24
 </nav>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" aria-labelledby="home-hero-title">
   <div class="hero-copy">
-    <p class="hero-eyebrow">STUDY QUEST / QUALIFICATION GUIDE</p>
-    <h1>資格の「次の一歩」を、<br><span>自分で決められる。</span></h1>
-    <p class="hero-sub">資格選び、勉強時間、独学の進め方を、迷ったところから整理します。<br>まずは今の自分に合う記事を探してください。</p>
-    <a href="#articles" class="btn-hero">資格・勉強法の記事を探す <span aria-hidden="true">↓</span></a>
-    <a href="#updates-heading" class="hero-secondary hero-updates">最近の更新情報 <span aria-hidden="true">↓</span></a>
-    <a href="app-guide.html" class="hero-secondary">学習記録アプリについて <span aria-hidden="true">→</span></a>
-    <ul class="hero-meta" aria-label="このサイトで探せること">
-      <li>資格別ガイド</li>
-      <li>独学の進め方</li>
-      <li>継続の工夫</li>
-    </ul>
+    <h1 id="home-hero-title">資格選びと試験勉強</h1>
+    <p class="hero-sub">資格の選び方、試験別の対策、独学の進め方を調べられます。</p>
+    <div class="hero-actions">
+      <a href="#articles" class="btn-hero">記事一覧を見る <span aria-hidden="true">↓</span></a>
+      <a href="#updates-heading" class="hero-secondary hero-updates">更新情報</a>
+      <a href="app-guide.html" class="hero-secondary">学習記録アプリ</a>
+    </div>
   </div>
 
-  <div class="blog-hero-paths" aria-label="入口を選ぶ">
+  <div class="blog-hero-paths">
     <a class="blog-hero-path" href="shikaku-list.html">
-      <span class="blog-hero-path-kicker">READ / GUIDE</span>
-      <span class="blog-hero-path-title">資格から探す</span>
-      <span class="blog-hero-path-copy">資格名・目的から次に読むガイドを選ぶ</span>
+      <span class="blog-hero-path-title">資格名から探す</span>
+      <span class="blog-hero-path-copy">資格ごとの試験や受験条件を調べる</span>
+      <span class="blog-hero-path-arrow" aria-hidden="true">→</span>
     </a>
-    <a class="blog-hero-path" href="keizoku.html">
-      <span class="blog-hero-path-kicker">READ / METHOD</span>
-      <span class="blog-hero-path-title">勉強の進め方から探す</span>
-      <span class="blog-hero-path-copy">続け方や時間の作り方の悩みを整理する</span>
+    <a class="blog-hero-path" href="keizoku.html#restart-sheet">
+      <span class="blog-hero-path-title">止まった勉強を再開する</span>
+      <span class="blog-hero-path-copy">再開シートで次に解く一問を決める</span>
+      <span class="blog-hero-path-arrow" aria-hidden="true">→</span>
     </a>
   </div>
 </section>
 
 <!-- 資格別学習ガイド -->
-<section id="articles" style="background:var(--surface);padding:64px 24px;">
+<section id="articles" aria-labelledby="home-articles-title" tabindex="-1" style="background:var(--surface);padding:64px 24px;">
   <div style="max-width:1100px;margin:0 auto;">
     <div style="text-align:center;margin-bottom:40px;">
       <div style="font-size:11px;letter-spacing:.15em;color:var(--ink3);font-family:'Cinzel',serif;margin-bottom:8px;">STUDY GUIDE</div>
-      <h2 style="font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--ink);">資格別 学習ガイド</h2>
+      <h2 id="home-articles-title" style="font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--ink);">資格別 学習ガイド</h2>
       <p style="font-size:14px;color:var(--ink3);margin-top:8px;">各資格の勉強時間・攻略法を無料で公開しています</p>
     </div>
     <div class="articles-layout">
