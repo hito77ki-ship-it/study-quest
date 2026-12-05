@@ -3316,7 +3316,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '0ffcc66dcfaaca7decb75e7491e1c0020a9b05e32fcdbba802b24b276c2767a9';
+const SEARCH_DATA_REVISION = 'cd88cf09fad3f394b480b3aa56f305aa400836c0bb0561291be38f1e150acc8c';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
