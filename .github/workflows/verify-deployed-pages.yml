@@ -1,9 +1,8 @@
 name: Verify deployed pages
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   actions: read
   contents: read
@@ -18,10 +17,7 @@ jobs:
       - name: Compare published HTML with the deployed commit
         env:
           GH_TOKEN: ${{ github.token }}
-          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
-          DEPLOY_WORKFLOW: ${{ github.event.workflow_run.workflow_id }}
-          REVISION: ${{ github.event.workflow_run.head_sha }}
-          DEPLOY_RESULT: ${{ github.event.workflow_run.conclusion }}
+          REVISION: ${{ github.sha }}
         shell: python
         run: |
           import hashlib
@@ -32,8 +28,6 @@ jobs:
           from urllib.request import Request, urlopen
           from urllib.error import URLError
 
-          if os.environ["DEPLOY_RESULT"] != "success":
-              raise SystemExit("The Pages deployment did not succeed")
           api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"]
           def github(path):
               req = Request(api + path, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
@@ -46,10 +40,20 @@ jobs:
               return {item["path"]: item["sha"] for item in tree["tree"]
                       if item["path"].endswith(".html") and "/" not in item["path"]}
           revision = os.environ["REVISION"]
-          run_id = int(os.environ["DEPLOY_RUN"])
-          history = github("/actions/workflows/" + os.environ["DEPLOY_WORKFLOW"] +
+          for attempt in range(48):
+              runs = github("/actions/runs?branch=main&event=dynamic&head_sha=" + revision)["workflow_runs"]
+              deploy = next((r for r in runs if r["name"] == "pages build and deployment"), None)
+              if deploy and deploy["status"] == "completed":
+                  if deploy["conclusion"] != "success":
+                      raise SystemExit("Pages deployment ended with " + deploy["conclusion"])
+                  break
+              time.sleep(10)
+          else:
+              raise SystemExit("No completed Pages deployment observed for " + revision)
+          print("Verified Pages deployment", deploy["id"])
+          history = github("/actions/workflows/" + str(deploy["workflow_id"]) +
                            "/runs?branch=main&status=success&per_page=100")["workflow_runs"]
-          previous = next(run for run in history if run["id"] < run_id)
+          previous = next(run for run in history if run["id"] < deploy["id"])
           old, current = files(previous["head_sha"]), files(revision)
           paths = {"index.html"} | {p for p, sha in current.items() if old.get(p) != sha}
           for path in sorted(paths):
