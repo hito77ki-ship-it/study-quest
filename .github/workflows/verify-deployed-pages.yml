@@ -1,0 +1,70 @@
+name: Verify deployed pages
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: production-page-verification
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Compare published HTML with the deployed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          DEPLOY_WORKFLOW: ${{ github.event.workflow_run.workflow_id }}
+          REVISION: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RESULT: ${{ github.event.workflow_run.conclusion }}
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          import time
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+          from urllib.error import URLError
+
+          if os.environ["DEPLOY_RESULT"] != "success":
+              raise SystemExit("The Pages deployment did not succeed")
+          api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"]
+          def github(path):
+              req = Request(api + path, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+              with urlopen(req, timeout=30) as response:
+                  return json.load(response)
+          def files(rev):
+              tree = github("/git/trees/" + rev + "?recursive=1")
+              if tree["truncated"]:
+                  raise ValueError("Incomplete repository tree")
+              return {item["path"]: item["sha"] for item in tree["tree"]
+                      if item["path"].endswith(".html") and "/" not in item["path"]}
+          revision = os.environ["REVISION"]
+          run_id = int(os.environ["DEPLOY_RUN"])
+          history = github("/actions/workflows/" + os.environ["DEPLOY_WORKFLOW"] +
+                           "/runs?branch=main&status=success&per_page=100")["workflow_runs"]
+          previous = next(run for run in history if run["id"] < run_id)
+          old, current = files(previous["head_sha"]), files(revision)
+          paths = {"index.html"} | {p for p, sha in current.items() if old.get(p) != sha}
+          for path in sorted(paths):
+              url = "https://study-quest.net/" + quote(path) + "?verify=" + revision
+              for attempt in range(3):
+                  try:
+                      with urlopen(url, timeout=30) as response:
+                          data = response.read()
+                      actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                      if actual == current[path]:
+                          break
+                  except URLError:
+                      if attempt == 2:
+                          raise
+                  time.sleep(5)
+              else:
+                  raise AssertionError(path + " differs from its deployed Git blob")
+              print("Verified", path)
