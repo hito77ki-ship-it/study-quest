@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="340" viewBox="0 0 420 340" role="img" aria-labelledby="title desc">
+  <title id="title">同じ掛売上を合計で転記する道と、得意先別に転記する道</title>
+  <desc id="desc">左に掛売上の明細2枚。A社6,000円とB社4,000円。上の矢印は日計表に合計し、総勘定元帳の売掛金借方へ10,000円を転記する道。下の矢印は得意先元帳のA社とB社に、それぞれの借方金額を転記する道。</desc>
+  <g font-family="system-ui, 'Hiragino Sans', sans-serif" fill="#23384b">
+    <g stroke="#6c7f8a" stroke-width="3" fill="none" stroke-linejoin="round">
+      <path d="M152 163h19V60h17 M171 163v103h17"/>
+      <path d="m182 54 7 6-7 6 M182 260l7 6-7 6"/>
+    </g>
+    <rect x="2" y="87" width="150" height="154" rx="10" fill="#f7eed9" stroke="#967741" stroke-width="2"/>
+    <text x="14" y="113" font-size="19" font-weight="700">掛売上の明細</text>
+    <g fill="#fff9eb" stroke="#b09666">
+      <path d="M13 125h117l10 10v34H13Z M130 125v10h10"/>
+      <path d="M13 181h117l10 10v34H13Z M130 181v10h10"/>
+    </g>
+    <g font-size="17" font-weight="650">
+      <text x="21" y="154">A社　6,000円</text>
+      <text x="21" y="210">B社　4,000円</text>
+    </g>
+    <rect x="194" y="5" width="224" height="157" rx="10" fill="#e4f1ec" stroke="#49816a" stroke-width="2"/>
+    <text x="207" y="32" font-size="19" font-weight="700" fill="#215b46">日計表で合計する</text>
+    <text x="207" y="61" font-size="17">6,000円＋4,000円</text>
+    <path d="M213 71v17m-5-6 5 6 5-6" stroke="#49816a" stroke-width="2.5" fill="none"/>
+    <text x="207" y="112" font-size="17" font-weight="650">総勘定元帳の売掛金</text>
+    <text x="207" y="142" font-size="21" font-weight="700">借方 10,000円</text>
+    <rect x="194" y="182" width="224" height="153" rx="10" fill="#e6eff9" stroke="#5980a3" stroke-width="2"/>
+    <text x="207" y="211" font-size="19" font-weight="700" fill="#254f77">得意先元帳に分ける</text>
+    <path d="M207 225h197m-197 51h197" stroke="#a3b7c9"/>
+    <g font-size="17" font-weight="650">
+      <text x="207" y="257">A社</text><text x="253" y="257">借方 6,000円</text>
+      <text x="207" y="308">B社</text><text x="253" y="308">借方 4,000円</text>
+    </g>
+  </g>
+</svg>
