@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 270" width="320" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">Y　代理権の消滅後</title>
+  <desc id="desc">本人AはBに3月中の倉庫の賃貸借だけを任せた。代理権は3月31日末に消滅。Bは4月2日、Aの名でCとその倉庫の賃貸借契約をした。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#754720" stroke-width="1.8" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="318" height="268" rx="12" fill="#fffdf8" stroke="#b5beb3" stroke-width="2"/>
+  <g font-family="Hiragino Kaku Gothic ProN,Meiryo,sans-serif" fill="#1c2922">
+    <text x="17" y="32" font-size="19" font-weight="bold" fill="#754720">Y　代理権の消滅後</text>
+    <g fill="#faf0dc" stroke="#754720" stroke-width="1.5">
+      <rect x="14" y="59" width="73" height="35" rx="8"/>
+      <rect x="225" y="59" width="79" height="35" rx="8"/>
+      <rect x="225" y="157" width="79" height="35" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="bold">
+      <text x="50" y="82">本人 A</text>
+      <text x="264" y="82">受任者 B</text>
+      <text x="264" y="180">相手方 C</text>
+    </g>
+    <g fill="none" stroke="#754720" stroke-width="2.3" marker-end="url(#arrow)">
+      <path d="M92 77H216"/>
+      <path d="M264 99V147"/>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="155" y="66">賃貸借だけ授権</text>
+      <text x="155" y="99">3月1日〜31日</text>
+    </g>
+    <g text-anchor="end" font-size="16">
+      <text x="249" y="122" font-weight="bold">4月2日</text>
+      <text x="249" y="144">Aの名で倉庫を貸す</text>
+    </g>
+    <text x="17" y="215" font-size="14" fill="#344439">代理権の存続期間</text>
+    <path d="M28 233H235" stroke="#37775d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M235 233H291" stroke="#677269" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M28 227V239M235 223V241" stroke="#203b2b" stroke-width="2"/>
+    <circle cx="288" cy="233" r="7" fill="#754720" stroke="white" stroke-width="2"/>
+    <text x="288" y="215" text-anchor="middle" font-size="14" fill="#754720">取引</text>
+    <text x="15" y="256" font-size="14">3/1</text>
+    <text x="234" y="256" text-anchor="middle" font-size="14">3/31末</text>
+    <text x="289" y="256" text-anchor="middle" font-size="14">4/2</text>
+  </g>
+</svg>

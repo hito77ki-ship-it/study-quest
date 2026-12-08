@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 198" width="320" height="198">
+  <title>大学が日曜の試行を知らせる掲示を出す</title>
+  <g stroke="#364a50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="89" y="18" width="203" height="139" rx="5" fill="#a67453"/>
+    <rect x="96" y="25" width="189" height="125" rx="2" fill="#d8b584" stroke="none"/>
+    <g transform="rotate(-2 200 91)">
+      <path d="M136 33h126v106H136z" fill="#fff1c9"/>
+      <circle cx="199" cy="39" r="3" fill="#c85f45" stroke="none"/>
+      <path d="M145 72h107" fill="none" stroke="#5f877f"/>
+      <g text-anchor="middle" font-family="sans-serif" stroke="none" fill="#253b44">
+        <text x="199" y="64" font-weight="bold" font-size="17">Study room</text>
+        <text x="199" y="100" font-size="23" font-weight="bold">Sunday</text>
+        <text x="199" y="123" font-size="20">trial</text>
+      </g>
+    </g>
+    <path d="m32 198 7-37q4-20 27-29l20-2q22 8 29 28l12 40" fill="#508a84"/>
+    <path d="m69 127 2 10q13 10 24-6l-5-17" fill="#d9a07b"/>
+    <path d="M55 90q5-26 28-25 18 2 23 21l4 13-5 3q-1 22-21 24-22-2-29-20z" fill="#e6b28a"/>
+    <path d="M58 112q-18-22-6-44 10-19 37-15 15 2 20 19-15 7-24 1-4 15-12 21l2 11-7 6z" fill="#3d4e55"/>
+    <circle cx="98" cy="93" r="1.8" fill="#364a50" stroke="none"/>
+    <path d="M62 141l22 55" stroke="#e2bf84" stroke-width="7"/>
+    <path d="m20 197 6-13q6-7 22-9l19 4 10 18" fill="#ae6f49"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 198" width="320" height="198">
+  <title>学生が学習室の提案を掲示する</title>
+  <g stroke="#364a50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- The announcement board stays in the same place in scenes one and four. -->
+    <rect x="89" y="18" width="203" height="139" rx="5" fill="#a67453"/>
+    <rect x="96" y="25" width="189" height="125" rx="2" fill="#d8b584" stroke="none"/>
+    <g transform="rotate(2 223 77)">
+      <path d="M151 34h116v101h-116z" fill="#fff1c9"/>
+      <circle cx="209" cy="39" r="3" fill="#c85f45" stroke="none"/>
+      <text x="220" y="69" text-anchor="middle" fill="#253b44" stroke="none" font-family="sans-serif" font-weight="bold" font-size="15">Study room?</text>
+      <path d="M184 80q14-5 25 1 11-6 25-1v23q-14-4-25 2-12-6-25-2z" fill="#8ab1a7"/>
+      <path d="M209 82v20m-30 15h60" fill="none"/>
+    </g>
+    <path d="M40 194l8-49 17-30 22-7 24 10 13 76" fill="#508a84"/>
+    <path d="M74 102l2 14 11 6 11-11-2-16" fill="#d9a07b"/>
+    <path d="M61 73q3-22 23-22 24 1 23 26l-1 8 6 7-8 2q-2 14-14 14-19-1-24-23z" fill="#e6b28a"/>
+    <path d="M62 90q-16-25-2-42 15-18 38-7 11 5 13 20-17 4-24-3-2 14-14 21l1 10z" fill="#3d4e55"/>
+    <path d="M64 79q7-5 10 3" fill="none"/>
+    <circle cx="99" cy="81" r="1.8" fill="#364a50" stroke="none"/>
+    <path d="M97 123q9-9 18-5l20 4 23-57 12 4-18 66q-2 8-11 9l-35-1z" fill="#69a29a"/>
+    <path d="M156 70l1-12 4-12q2-6 5-3l-1 13 6-7q4-2 5 1l-4 11-4 10z" fill="#e6b28a"/>
+    <path d="M69 122l21 70" stroke="#e2bf84" stroke-width="7"/>
+    <path d="M22 188q14-21 32-21l20 2 9 20-4 8H25z" fill="#ae6f49"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 198" width="320" height="198">
+  <title>二人の学生が希望時間の表に記入する</title>
+  <g stroke="#364a50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-4 154 99)">
+      <rect x="51" y="19" width="212" height="160" rx="7" fill="#9b7962"/>
+      <rect x="59" y="26" width="196" height="145" rx="2" fill="#fff4d9"/>
+      <rect x="131" y="16" width="52" height="14" rx="4" fill="#8daca7"/>
+      <text x="144" y="157" fill="#253b44" stroke="none" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="16">Preferred times</text>
+      <path d="M73 64h168M73 99h168M73 135h168m-69-71v71m32-71v71" fill="none" stroke="#a18f72" stroke-width="1.7"/>
+      <g fill="#253b44" stroke="none" font-family="sans-serif" font-size="16">
+        <text x="76" y="87">Morning</text><text x="76" y="123">Afternoon</text>
+      </g>
+      <path d="m181 80 5 5 8-12m19 42 5 5 8-12" fill="none" stroke="#36665f" stroke-width="3.5"/>
+    </g>
+    <!-- Two different sleeves and pencils lead to the two entries. -->
+    <path d="m120 40 6-6 56 43 1 7-7-3z" fill="#e5b44e"/>
+    <path d="m176 80 7 4-2-7" fill="#50565b"/>
+    <path d="M43 4l40 4 25 9 18 6q9 4 15 10l10 9q4 4 0 7-2 2-6 0l-14-8 11 11q4 4 0 7-4 3-9-2l-15-11-9-1q-12 0-22-6L47 29z" fill="#dca681"/>
+    <path d="M0 0h53l30 8-11 29L0 23z" fill="#649c93"/>
+    <path d="m257 161 5-5-36-42-7-3 2 7z" fill="#649c93"/>
+    <path d="m219 111 7 3-5 4z" fill="#50565b"/>
+    <path d="M318 145l-32-7-11-20q-3-5-9-7l-17-6q-5-1-6 3-1 3 4 5l10 6-18-4q-7-1-7 4 0 3 6 5l15 6-6 1q-6 0-6 4 1 3 6 4l11 2q7 1 13 7l28 23z" fill="#bb855f"/>
+    <path d="m320 140-27-4-13 27 40 18z" fill="#c17657"/>
+  </g>
+</svg>
