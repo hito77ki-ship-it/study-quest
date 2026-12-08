@@ -33,7 +33,7 @@
   "description": "簿記2級に落ちた後、再受験まで何日あける？ネット試験の再予約ルール、休止期間を含む日付計算例、失点の3分類と材料費差異の自作例題で次の準備を整理します。",
   "url": "https://study-quest.net/boki2-ochita.html",
   "datePublished": "2026-05-01",
-  "dateModified": "2026-11-24",
+  "dateModified": "2026-12-08",
   "author": {
     "@type": "Person",
     "name": "若葉",
@@ -104,6 +104,13 @@ details summary:active{background:var(--light);}
 html[data-theme] .container details.sq-worked-answer > summary{color:var(--sq-text,#1A202C) !important;}
 .sq-worked-answer[open] summary{margin-bottom:16px;}
 .sq-worked-answer summary:focus-visible{outline:2px solid var(--sq-text,#1A202C);outline-offset:4px;}
+
+#retake-date-form {display:grid;gap:.8rem;padding:1rem;border:1px solid currentColor;border-radius:.6rem;max-width:32rem}
+#retake-date-form label {display:grid;gap:.2rem}
+#retake-date-form input,#retake-date-form button {box-sizing:border-box;font:inherit;min-width:0;width:100%;max-width:100%;min-height:44px;padding:.4rem .65rem;border-radius:.4rem}
+#retake-date-form button {cursor:pointer;background:#355e26;color:white;border:1px solid #355e26}
+#retake-date-form output:not(:empty) {padding:.5rem .75rem;border-inline-start:.25rem solid currentColor}
+html[data-theme="dark"] #retake-date-form {color-scheme:dark}
 </style>
 </head>
 <body>
@@ -122,7 +129,7 @@ html[data-theme] .container details.sq-worked-answer > summary{color:var(--sq-te
   </div>
 
   <h1>簿記2級に落ちた…再受験まで何日？予約ルールと立て直し4ステップ</h1>
-  <p class="meta">更新日：2026年11月24日｜著者：若葉（関西の大学3回生・ITパスポート・基本情報技術者学習中／簿記1級は中断中）</p>
+  <p class="meta">更新日：2026年12月8日｜著者：若葉（関西の大学3回生・ITパスポート・基本情報技術者学習中／簿記1級は中断中）</p>
 
   <div style="background:linear-gradient(135deg,#F0FFF4,#EBF5FB);border:1.5px solid #9AE6B4;border-radius:14px;padding:20px 22px;margin:20px 0 28px;">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
@@ -143,6 +150,45 @@ html[data-theme] .container details.sq-worked-answer > summary{color:var(--sq-te
       <tr><td>2026年11月2日</td><td>11月3日から</td><td>3日に予約するなら、計算上は11月6日以降。会場の空席を確認する</td></tr>
       <tr><td>2026年11月5日</td><td>11月6日から</td><td>6日の3日後は11月9日。ただし11月9〜18日は休止のため、11月19日以降の会場日程・空席を確認する</td></tr>
     </table></div>
+<section id="retake-date-check" aria-labelledby="retake-date-heading">
+<h3 id="retake-date-heading">自分の日付で、次に空席を探す日を調べる</h3>
+<p>日商簿記2級のネット試験を受け、同じ級にインターネットで申し込む人向けです。前回の試験日と、次の予約手続きをする予定日を入れてください。会場に直接申し込む場合は、その会場の受付条件を確認してください。</p>
+<form id="retake-date-form">
+<label>前回の試験日 <input type="date" name="exam" min="2026-11-19" max="2027-03-31" required></label>
+<label>次の予約手続きをする日 <input type="date" name="booking" min="2026-11-20" max="2027-03-31" required></label>
+<button type="submit">空席を探す日を計算する</button>
+<output role="status" aria-live="polite" name="result"></output>
+</form>
+<p>例えば2026年11月29日に受けた人は、11月30日に予約すれば12月3日から、12月2日に予約すれば12月5日から空席を探します。同じ試験を受けても、実際に手続きする日で結果が変わります。</p>
+<p>この教材の対象期間は2026年11月19日〜2027年3月31日です。全国の施行休止期間を織り込みます。年末年始の休業日は会場により異なるため、年末年始を含む計算結果は目安です。実際の実施日と空席は、希望会場の予約画面で確認してください。</p>
+<p><a href="https://cbt-s.com/examinee/examination/jcci.html">公式の予約規約とテストセンターの空席照会</a> ／ <a href="https://www.kentei.ne.jp/calendar_2026">日本商工会議所の2026年度試験日程</a></p>
+<script>
+(() => {
+  const form = document.querySelector('#retake-date-form');
+  function addDays(value, days) {
+    const date = new Date(value + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0, 10);
+  }
+  function paused(day) { return day >= '2027-02-22' && day <= '2027-03-03'; }
+  function answer(exam, booking) {
+    const earliest = addDays(exam, 1);
+    if (paused(exam)) return '前回の試験日がネット試験の施行休止期間に入っています。受験履歴を確認してください。';
+    if (booking < earliest) return '予約手続きを始められるのは ' + earliest + ' からです。予約予定日を見直してください。';
+    const candidate = addDays(booking, 3);
+    if (candidate > '2027-03-31') return '予約日の3日後は ' + candidate + ' です。翌年度に入るため、該当年度の公式日程で休止期間を確認してください。';
+    return '予約できる最初の日は ' + earliest + '。入力した予約日の3日後は ' + candidate + '。' +
+      (paused(candidate) ? 'この日は施行休止期間です。2027-03-04 以降' : candidate + ' 以降') +
+      'の希望会場の実施日・空席を確認してください。';
+  }
+  form.addEventListener('input', () => { form.elements.result.value = ''; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.elements.result.value = answer(form.elements.exam.value, form.elements.booking.value);
+  });
+})();
+</script>
+</section>
     <p>会場問い合わせ方式の受付条件は各会場へ確認してください。上の計算を、すべての申込方式に共通する規則として使わないようにします。</p>
     <p class="sq-source">出典：<a href="https://cbt-s.com/examinee/examination/jcci.html" target="_blank" rel="noopener">CBT-Solutions「日商簿記」再受験規約・申込方法</a>（2026年11月24日確認）</p>
     <p><strong>再受験1回の費用：</strong>2級の受験料は5,500円（税込）。インターネット申込方式は事務手数料550円（税込）が別途かかり、合計6,050円です。会場問い合わせ方式の手数料は会場ごとに異なります。給付・割引の適用は本記事では確認していません。</p>
