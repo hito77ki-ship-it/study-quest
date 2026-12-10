@@ -3227,7 +3227,6 @@ body[data-theme="dark"] .achieve-x-btn{background:#333;}
   #panel-status { display: block; }
 
   /* タブレット・スマホ共通: 底部タブバーを使用、横スクロールタブを非表示 */
-  #mobileTabBar { display: grid !important; }
   .tabs { display: none !important; }
   .user-bar { display: none !important; }
   .mobile-nav-section { display: block !important; }
@@ -3275,6 +3274,10 @@ body { overscroll-behavior-y: contain; }
 body[data-theme="dark"] #mobileTabBar {
   background: rgba(15,17,26,.97);
 }
+@media (max-width: 1023px) {
+  /* ダッシュボード以外では showScreen() の非表示指定を優先する。 */
+  #mobileTabBar { display: grid; }
+}
 .m-tab-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; padding: 6px 4px; background: none; border: none; cursor: pointer;
@@ -3308,8 +3311,6 @@ body[data-theme="dark"] #mobileTabBar {
    モバイル専用スタイル（〜600px）
 ════════════════════════════════════════ */
 @media (max-width: 600px) {
-  /* 底部タブバーを表示、横スクロールタブを非表示 */
-  #mobileTabBar { display: grid; }
   .tabs { display: none !important; }
   .user-bar { display: none !important; }
   .mobile-nav-section { display: block !important; }
@@ -3781,7 +3782,8 @@ input[type="date"].mrec-select {
   padding:60px 12px 0;
 }
 .news-modal-overlay.show{display:flex;}
-/* お知らせを開いている間だけ、常駐ガイドが本文や既読操作に重ならないようにする。 */
+/* 開始・設定画面のボタンや、お知らせの本文に常駐ガイドを重ねない。 */
+body:not(:has(#screen-dash.active)) #wakabaMei,
 body:has(#newsModal.show) :is(#npcGuide, #wakabaMei){visibility:hidden;}
 .news-modal{
   background:var(--bg);border:1px solid var(--border);
@@ -16428,17 +16430,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     const typeColors = { feature:'#8CC63F', fix:'#f6875f', improve:'#68d391', new:'#f6875f' };
     const items = NEWS_ITEMS.slice(0, 4);
     el.innerHTML = `
-      <div style="font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.45);font-family:'Cinzel',serif;text-align:center;margin-bottom:10px;">LATEST UPDATES</div>
+      <div style="font-size:11px;letter-spacing:.18em;color:var(--muted);font-family:'Cinzel',serif;text-align:center;margin-bottom:10px;">LATEST UPDATES</div>
       ${items.map(n=>`
-        <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);">
-          <span style="font-size:8px;padding:2px 7px;border-radius:10px;background:${typeColors[n.type]||'#8CC63F'};color:#fff;white-space:nowrap;margin-top:2px;flex-shrink:0;">${typeLabels[n.type]||n.type}</span>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:10px;padding:2px 7px;border-radius:10px;background:${typeColors[n.type]||'#8CC63F'};color:#0F1117;white-space:nowrap;margin-top:2px;flex-shrink:0;">${typeLabels[n.type]||n.type}</span>
           <div>
-            <div style="font-size:11px;color:rgba(255,255,255,.85);line-height:1.5;">${n.title.replace(/^[\p{Emoji}\s]+/u,'')}</div>
-            <div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;">${n.date}</div>
+            <div style="font-size:13px;color:var(--text);line-height:1.5;">${n.title.replace(/^[\p{Emoji}\s]+/u,'')}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:1px;">${n.date}</div>
           </div>
         </div>`).join('')}
       <div style="text-align:center;margin-top:10px;">
-        <span style="font-size:9px;color:rgba(255,255,255,.3);">ログイン後に全履歴を確認できます 🔔</span>
+        <span style="font-size:11px;color:var(--muted);">ログイン後に全履歴を確認できます 🔔</span>
       </div>`;
   })();
 
@@ -22571,6 +22573,13 @@ const NEWS_READ_KEY = 'sq2_news_read';
 
 // ── アップデートログ（新しい順） ──
 const NEWS_ITEMS = [
+  {
+    id: 'v20261210_auth_tabs_news',
+    date: '2026-12-10',
+    type: 'fix',
+    title: '「はじめましょう」の右端もタップできるようになりました',
+    desc: '開始や資格設定の画面で、芽依がボタンに重ならないようにしました。「記録」などの下部メニューはダッシュボードに進むと表示されます。ログイン方法を選ぶ画面のお知らせも、背景に合わせて文字を読みやすくしました。'
+  },
   {
     id: 'v20261210_news_guide_overlap',
     date: '2026-12-10',
