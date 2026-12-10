@@ -5155,21 +5155,27 @@ function buildWidgets(){
   else insertBeforeFooterOrAppendToBody(wrap);
 }
 
+let pendingGA;
 function _gaEvent(name, params){
+  if(pendingGA){
+    if(pendingGA.length < 20) pendingGA.push([name, params]);
+    return;
+  }
   try{ if(window.gtag) gtag('event', name, params); }catch{}
 }
 
 function injectGA(){
-  if(document.querySelector('script[src*="googletagmanager"]')) return;
-  const s1 = document.createElement('script');
-  s1.async = true;
-  s1.src = 'https://www.googletagmanager.com/gtag/js?id=G-WL5KSKG1JK';
-  document.head.appendChild(s1);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.gtag = window.gtag || gtag;
-  gtag('js', new Date());
-  gtag('config', 'G-WL5KSKG1JK');
+  // Keep early events (e.g. search_results_open) until the shared loader decides whether to measure.
+  pendingGA = [];
+  const script = document.createElement('script');
+  script.src = 'site-analytics.js?v=20261210';
+  script.onload = () => {
+    const queued = pendingGA;
+    pendingGA = null;
+    for(const [name, params] of queued) _gaEvent(name, params);
+  };
+  script.onerror = () => { pendingGA = null; };
+  document.head.appendChild(script);
 }
 
 function trackScrollDepth(){

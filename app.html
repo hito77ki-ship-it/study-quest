@@ -45,13 +45,9 @@
   document.documentElement.setAttribute('data-theme', theme);
 })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WL5KSKG1JK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-WL5KSKG1JK');
-</script>
+<!-- The app must also run when analytics is disabled or unavailable offline. -->
+<script>function gtag(){}</script>
+<script defer src="site-analytics.js?v=20261210"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3972,7 +3968,7 @@ input[type="date"].mrec-select {
   display:flex;flex-direction:column;align-items:flex-end;
   pointer-events:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;
 }
-.npc-guide.hidden{opacity:0;transform:translateY(24px);pointer-events:none;}
+.npc-guide.hidden{visibility:hidden;opacity:0;transform:translateY(24px);pointer-events:none;}
 .npc-guide.minimized .npc-bubble{display:none;}
 .npc-guide.minimized .npc-avatar-btn{pointer-events:all;cursor:pointer;}
 .npc-avatar-btn{
@@ -8149,9 +8145,8 @@ function updateProviderBadge(user){
   }
 }
 
-function continueAsGuest(){
+function continueAsGuest(restored = false){
   try {
-    gtag('event','login',{method:'guest'});
     isGuest = true;
     const bar = document.getElementById('userBar');
     if(bar){
@@ -8163,7 +8158,7 @@ function continueAsGuest(){
     }
     localStorage.setItem('sq2_guest','1');
     if(!char.name){ char.name='冒険者'; saveAll(); }
-    initDashboard(); showScreen('screen-dash');
+    enterDashboard(restored ? 'session_restore' : 'login');
   } catch(e) {
     console.error('continueAsGuest error:', e);
     alert('エラーが発生しました。ページを再読み込みしてください。\n'+e.message);
@@ -9449,12 +9444,17 @@ async function startAdventure(){
 }
 
 /* ═══════════════ DASHBOARD ═══════════════ */
+// Only entering the app starts a session. Settings and imports also rebuild the dashboard.
+function enterDashboard(entryEvent){
+  initDashboard();
+  showScreen('screen-dash');
+  gtag('event',entryEvent,{method: isGuest?'guest':'google'});
+}
 function initDashboard(){
   if(!char.installDate){
     char.installDate=getTodayStr(); saveAll();
     gtag('event','sign_up',{method: isGuest?'guest':'google'});
   }
-  gtag('event','login',{method: isGuest?'guest':'google'});
   updateGnavVisibility();
   applyChartDarkDefaults();
   const pw=document.getElementById('jobPills');pw.innerHTML='';
@@ -11544,7 +11544,7 @@ async function init(){
           if(restored) console.log('[auth] data restored from cloud');
           syncToCloud().catch(()=>{});
           if(!char.name){ char.name = currentUser?.user_metadata?.full_name?.split(' ')[0] || '冒険者'; saveAll(); }
-          initDashboard(); showScreen('screen-dash');
+          enterDashboard(event === 'SIGNED_IN' ? 'login' : 'session_restore');
         });
       }
     }
@@ -11552,7 +11552,7 @@ async function init(){
 
   // Route to correct screen (初回ロード時)
   const savedGuest = localStorage.getItem('sq2_guest');
-  if(savedGuest === '1'){ isGuest=true; continueAsGuest(); return; }
+  if(savedGuest === '1'){ isGuest=true; continueAsGuest(true); return; }
 
   console.log('[init] session:', !!session, 'savedGuest was handled above');
   if(session){
@@ -11563,7 +11563,7 @@ async function init(){
       if(restored) console.log('[init] data restored from cloud');
       syncToCloud().catch(()=>{});
       if(!char.name){ char.name = currentUser?.user_metadata?.full_name?.split(' ')[0] || '冒険者'; saveAll(); }
-      initDashboard(); showScreen('screen-dash');
+      enterDashboard('session_restore');
     });
   } else {
     console.log('[init] no session, showing auth screen');
@@ -22569,6 +22569,13 @@ const NEWS_READ_KEY = 'sq2_news_read';
 
 // ── アップデートログ（新しい順） ──
 const NEWS_ITEMS = [
+  {
+    id: 'v20261210_return_to_dashboard',
+    date: '2026-12-10',
+    type: 'fix',
+    title: '資格設定からダッシュボードに戻りやすくなりました',
+    desc: 'スマートフォンで案内を閉じた後、「ダッシュボードに戻る」の中央をタップしても反応しないことがある問題を修正しました。'
+  },
   {
     id: 'v20261204_closed_drawer',
     date: '2026-12-04',
