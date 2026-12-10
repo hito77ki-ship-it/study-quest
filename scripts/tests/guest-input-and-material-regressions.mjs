@@ -422,6 +422,8 @@ for(const state of ['normal', 'test', 'offline']){
   assert.equal(vm.runInContext('pendingGA', scope), null);
 }
 assert.match(html, /\.npc-guide\.hidden\{[^}]*visibility:\s*hidden/, 'Hidden guide must not intercept the return button');
+assert.match(html, /body:has\(#newsModal\.show\) :is\(#npcGuide,\s*#wakabaMei\)\{[^}]*visibility:\s*hidden/,
+  'Both floating guides must stay out of the open news dialog');
 
 const entryEvents = [];
 const guestEntry = context(['continueAsGuest', 'enterDashboard'], {
