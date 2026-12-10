@@ -356,3 +356,82 @@ assert.equal(Math.round(chartConfigs.at(-1).data.datasets[0].data[0]*3600),120,'
 console.log('PASS: period report bars and tooltips retain second-precision and legacy records');
 if(reportTimezone===undefined) delete process.env.TZ; else process.env.TZ=reportTimezone;
 console.log('PASS: duration and score validation, custom score native limits, material seconds, quest period totals with sub-minute and legacy records, weekly remaining time, mobile end button, local date, paused/sub-minute timer recovery, imported record labels, and second-precision heatmap/monthly chart/timeblocks');
+
+// Exercise the site's real loader without contacting the external tag service.
+const analytics = readFileSync(new URL('../../site-analytics.js', import.meta.url), 'utf8');
+const testTab = new Map([['unrelated', 'keep']]);
+const tabStorage = {
+  setItem: (key, value) => testTab.set(key, value),
+  getItem: key => testTab.get(key),
+  removeItem: key => testTab.delete(key),
+};
+function checkAnalytics(url, enabled, storage = tabStorage){
+  const tags = [];
+  const scope = {
+    location: new URL(url), URLSearchParams, sessionStorage: storage,
+    document: {
+      createElement: () => ({}),
+      querySelector: () => tags[0],
+      head: {appendChild: script => tags.push(script)},
+    },
+  };
+  scope.window = scope;
+  vm.runInNewContext(analytics, scope);
+  vm.runInNewContext(analytics, scope);
+  scope.gtag('event', 'login', {method: 'guest'});
+  assert.equal(tags.length, enabled ? 1 : 0, url);
+  const calls = (scope.dataLayer || []).map(args => args[0]);
+  assert.deepEqual(Array.from(calls), enabled ? ['js', 'config', 'event'] : [], url);
+}
+const production = 'https://study-quest.net';
+checkAnalytics('http://127.0.0.1:8080/app.html', false);
+checkAnalytics('https://study-quest.net.invalid/', false);
+checkAnalytics('http://study-quest.net/', false);
+checkAnalytics(production + '/', true);
+checkAnalytics(production + '/?sq_test=1', false);
+checkAnalytics(production + '/app-guide.html', false);
+checkAnalytics(production + '/app.html?sq_test=0', true);
+checkAnalytics(production + '/boki2-kogyo.html', true);
+assert.deepEqual([...testTab], [['unrelated', 'keep']]);
+const deniedStorage = new Proxy({}, {get(){ throw new Error('Blocked storage'); }});
+checkAnalytics(production + '/?sq_test=1', false, deniedStorage);
+checkAnalytics(production + '/?sq_test=0', true, deniedStorage);
+
+const widgets = readFileSync(new URL('../../article-widgets.js', import.meta.url), 'utf8');
+const articleGA = widgets.slice(widgets.indexOf('let pendingGA;'), widgets.indexOf('function trackScrollDepth('));
+for(const state of ['normal', 'test', 'offline']){
+  const scripts = [];
+  const scope = vm.createContext({
+    location: new URL(production + '/search.html' + (state === 'test' ? '?sq_test=1' : '')),
+    URLSearchParams, sessionStorage: tabStorage,
+    document: {createElement: () => ({}), querySelector: () => null, head: {appendChild: el => scripts.push(el)}},
+  });
+  scope.window = scope;
+  vm.runInContext(articleGA, scope);
+  scope.injectGA();
+  scope._gaEvent('search_results_open', {});
+  assert.equal(scope.dataLayer, undefined);
+  if(state === 'offline') scripts[0].onerror();
+  else {
+    vm.runInContext(analytics, scope);
+    scripts[0].onload();
+  }
+  scope._gaEvent('cta_click', {});
+  assert.deepEqual(Array.from(scope.dataLayer || [], args => args[0] === 'event' ? args[1] : args[0]),
+    state === 'normal' ? ['js', 'config', 'search_results_open', 'cta_click'] : [], state);
+  assert.equal(vm.runInContext('pendingGA', scope), null);
+}
+assert.match(html, /\.npc-guide\.hidden\{[^}]*visibility:\s*hidden/, 'Hidden guide must not intercept the return button');
+
+const entryEvents = [];
+const guestEntry = context(['continueAsGuest', 'enterDashboard'], {
+  char: {name:'動作確認用ゲスト'}, isGuest:false, localStorage:{setItem(){}},
+  initDashboard(){}, showScreen(){},
+  gtag: (type, event, details) => entryEvents.push([type, event, details.method]),
+});
+guestEntry.box.continueAsGuest();
+guestEntry.box.continueAsGuest(true);
+assert.deepEqual(entryEvents, [['event','login','guest'], ['event','session_restore','guest']]);
+assert.doesNotMatch(source('initDashboard'), /['"](?:login|session_restore)['"]/);
+assert.match(html, /savedGuest === '1'.*continueAsGuest\(true\)/);
+console.log('PASS: production analytics, tab-only test switch, blocked storage and guest session events');

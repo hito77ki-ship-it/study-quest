@@ -41,13 +41,7 @@
 }
 </script>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WL5KSKG1JK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-WL5KSKG1JK');
-</script>
+<script defer src="site-analytics.js?v=20261210"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=M+PLUS+1:wght@400;500;700&display=swap">
@@ -126,7 +120,7 @@ nav.scrolled{
 .nav-updates{font-size:12px;color:var(--ink3);letter-spacing:.04em;padding:6px 12px;border-radius:100px;border:1px solid var(--border);transition:color .2s,border-color .2s;}
 .nav-updates:hover{color:var(--green);border-color:rgba(140,198,63,.4);}
 .hero .hero-updates{display:none}
-@media(max-width:400px){
+@media(max-width:480px){
   .hero .hero-updates{display:inline-flex;}
   nav{padding:0 12px;}
   .nav-updates{display:none;}
@@ -1123,10 +1117,15 @@ footer{background:#080B09;border-top:1px solid var(--border);padding:42px max(24
   .lp-thumb-card .lp-card-body{padding:10px 9px 11px;}
   .lp-thumb-card .lp-card-title{font-size:11px;}
 }
-@media(max-width:400px){
+@media(max-width:480px){
   .hero-actions{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;}
   .btn-hero{grid-column:1 / -1;}
   .lp-search-btn{width:44px;height:44px;padding:0;justify-content:center;font-size:0 !important;}
+}
+@media(max-width:360px){
+  nav{padding-inline:12px;}
+  .nav-logo{font-size:11px;letter-spacing:.08em;}
+  .nav-cta{padding-inline:11px;}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8524998392329204"
@@ -2796,6 +2795,7 @@ footer{background:#080B09;border-top:1px solid var(--border);padding:42px max(24
     <h2 class="sec-title" id="updates-heading" tabindex="-1" style="margin-bottom:0;">更新情報</h2>
     <p class="updates-sub">Study Quest の最近のアップデート（最終更新：2026年12月10日）</p>
     <div class="updates-list" id="updates-list">
+      <div class="update-item"><div class="update-meta"><span class="update-tag tag-fix">修正</span><span class="update-date">2026.12.10</span></div><div class="update-title">アプリの案内で画面例の両端まで見えるようになりました</div><div class="update-desc">スマートフォンでは画面例を幅に合わせて表示し、パソコンでは「アプリを開く」ボタンを見出しのすぐ下にまとめました。<br><a href="app-guide.html">学習記録アプリの画面を見る</a></div></div>
       <div class="update-item"><div class="update-meta"><span class="update-tag tag-improve">改善</span><span class="update-date">2026.12.10</span></div><div class="update-title">工業簿記　木工房の製品を見て原価の分け方を選ぶ</div><div class="update-desc">トレーとペン立て、大小のトレーを作る二つの工房で、組別と等級別の計算を比べます。</div><a class="update-read" href="boki2-kogyo.html#groups-and-grades">木工房の2問を解く</a></div>
       <div class="update-item"><div class="update-meta"><span class="update-tag tag-improve">改善</span><span class="update-date">2026.12.10</span></div><div class="update-title">簿記3級の復習　同じ現金15,000円を翌期へ繰り越す</div><div class="update-desc">3月31日と4月1日の元帳に、同じ残高をどちら側に書くか考えます。</div><a class="update-read" href="boki2-3kyu-fukushu.html#cash-carryforward">第6問の続きを解く</a></div>
       <div class="update-item"><div class="update-meta"><span class="update-tag tag-improve">改善</span><span class="update-date">2026.12.10</span></div><div class="update-title">無申告加算税　所得税80万円のうち20％を掛けるのはどこ？</div><div class="update-desc">申告の時期に合う行を選び、50万円の境目で帯を分けて加算税を計算します。</div><a class="update-read" href="kakutei-shinkoku-okure-bassoku.html#nonfiling-penalty-bands">帯図を使って計算する</a></div>
