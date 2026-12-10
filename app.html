@@ -3781,6 +3781,8 @@ input[type="date"].mrec-select {
   padding:60px 12px 0;
 }
 .news-modal-overlay.show{display:flex;}
+/* お知らせを開いている間だけ、常駐ガイドが本文や既読操作に重ならないようにする。 */
+body:has(#newsModal.show) :is(#npcGuide, #wakabaMei){visibility:hidden;}
 .news-modal{
   background:var(--bg);border:1px solid var(--border);
   border-radius:16px;width:340px;max-height:78vh;
@@ -22569,6 +22571,13 @@ const NEWS_READ_KEY = 'sq2_news_read';
 
 // ── アップデートログ（新しい順） ──
 const NEWS_ITEMS = [
+  {
+    id: 'v20261210_news_guide_overlap',
+    date: '2026-12-10',
+    type: 'fix',
+    title: 'お知らせにガイドが重なる問題を修正しました',
+    desc: 'お知らせを開いている間はガイドが隠れ、本文の下部や「すべて既読にする」ボタンが見えるようになりました。閉じると元の表示に戻ります。'
+  },
   {
     id: 'v20261210_return_to_dashboard',
     date: '2026-12-10',
