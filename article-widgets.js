@@ -170,6 +170,7 @@ const ARTICLES = {
   'toefl.html':                {label:'TOEFL',       title:'TOEFL iBTの独学スコアアップ戦略', thumb:'images/toefl-strategy-map.svg'},
   'eiken1.html':               {label:"英検1級", title:"英検1級の要約・論述・スピーチ｜90〜110語と3理由を確認", thumb:"images/article-diagrams/eiken1.svg?v=20261103", dialogue:false, hero:false},
   'fp3.html':                  {label:"FP3級", title:"FP3級の独学準備｜CBTの6分野と家計比較の自作例", thumb:"images/article-diagrams/fp3.svg?v=20261103", dialogue:false, hero:false},
+  'fp3-partial-pass.html':     {label:'FP3級', title:'FP3級で学科・実技の片方だけ合格したら？免除期限と次の申込み', thumb:'images/study-quest-fp-category.jpg', dialogue:false, hero:false, authorBox:false},
   'fp3-lifeplanning.html':     {label:'FP3級',       title:'ライフプランニングと資金計画', thumb:'images/article-diagrams/fp3-lifeplanning.svg'},
   'fp3-risk.html':             {label:'FP3級',       title:'リスク管理・保険', thumb:'images/fp3-risk-map.svg'},
   'fp3-finance.html':          {label:'FP3級',       title:'金融資産運用', thumb:'images/article-diagrams/fp3-finance.svg'},
@@ -3316,7 +3317,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '3a5aaf98652b85e2856e7cf36e2318f98bf69d3058c8ad306ddd91df2d98a9f3';
+const SEARCH_DATA_REVISION = '17ade090f3d4efd608a5d64878811f103360e7f0e47b5069321c70a0f7434fc0';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -4614,6 +4615,7 @@ function injectAdDisclosure(){
 
 /* ── 著者プロフィール ── */
 function buildAuthorBox(){
+  if(ARTICLES[PAGE]?.authorBox === false) return;
   const container = document.querySelector('.container');
   if(!container) return;
   // 記事上部には「カテゴリ|更新日」と「著者：…」の2つの .meta があり、
