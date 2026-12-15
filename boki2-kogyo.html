@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8524998392329204" crossorigin="anonymous"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "工業簿記とは｜商業簿記との接点と原価の流れを自作例で確認", "image": "https://study-quest.net/screenshots/ogp_logo.png", "description": "製造原価100,000円が売上原価60,000円と製品40,000円に分かれる流れを追います。木工房のイラストと自作例題で、組別・等級別総合原価計算の見分け方と計算手順も確認できます。", "url": "https://study-quest.net/boki2-kogyo.html", "datePublished": "2026-05-09", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "若葉"}, "publisher": {"@type": "Organization", "name": "スタディクエスト", "url": "https://study-quest.net/", "logo": {"@type": "ImageObject", "url": "https://study-quest.net/icons/icon.svg"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://study-quest.net/boki2-kogyo.html"}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "工業簿記とは｜商業簿記との接点と原価の流れを自作例で確認", "image": "https://study-quest.net/screenshots/ogp_logo.png", "description": "製造原価100,000円が売上原価60,000円と製品40,000円に分かれる流れを追います。木工房のイラストと自作例題で、組別・等級別総合原価計算の見分け方と計算手順も確認できます。", "url": "https://study-quest.net/boki2-kogyo.html", "datePublished": "2026-05-09", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "若葉"}, "publisher": {"@type": "Organization", "name": "スタディクエスト", "url": "https://study-quest.net/", "logo": {"@type": "ImageObject", "url": "https://study-quest.net/icons/icon.svg"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://study-quest.net/boki2-kogyo.html"}}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -99,10 +99,20 @@ details summary:active{background:var(--light);}
 
 .container .sq-facts-table table{width:100%;min-width:0;table-layout:fixed}.container .sq-facts-table .sq-table-scroll{margin:0;overflow-x:visible}
 </style>
+<style>
+#cost-calculator{scroll-margin-top:88px;}
+.cost-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;}
+.cost-fields label{display:grid;gap:4px;font-size:14px;font-weight:600;}
+.cost-fields input{width:100%;min-width:0;min-height:44px;padding:8px 10px;font:inherit;color:inherit;background:var(--sq-surface,#fff);border:1px solid var(--sq-border,#64748B);border-radius:8px;}
+#cost-calculator button{min-height:44px;padding:8px 16px;font:inherit;font-weight:700;background:var(--sq-accent,#8CC63F);color:var(--sq-cta-text-strong,#10200A);border:1px solid transparent;border-radius:8px;cursor:pointer;}
+#cost-calculator :is(input,button):focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+#cost-result{display:block;margin-top:12px;font-weight:700;}
+@media(max-width:600px){.cost-fields{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
 <nav><div class="nav-inner"><a class="nav-logo" href="index.html">⚔ スタディクエスト</a><a class="nav-cta" href="app.html">無料で始める</a></div></nav>
-<main class="container"><div class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="boki2.html">簿記2級</a></div><p class="meta">簿記2級 | 公開：2026年5月9日 | 更新日：2026年12月10日</p><h1>工業簿記とは｜商業簿記との接点と原価の流れを自作例で確認</h1><p class="meta">著者：若葉／スタディクエスト編集部</p><p>工業簿記は、企業内部の部門別・製品別の資源投入を記録・計算し、原価を財務会計や経営管理へ結び付ける技能です。<strong>材料等の投入から、仕掛品・製品・売上原価への移動</strong>を追うと、原価計算と仕訳の接点を確認できます。</p>
+<main class="container"><div class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="boki2.html">簿記2級</a></div><p class="meta">簿記2級 | 公開：2026年5月9日 | 更新日：2026年12月16日</p><h1>工業簿記とは｜商業簿記との接点と原価の流れを自作例で確認</h1><p class="meta">著者：若葉／スタディクエスト編集部</p><p>工業簿記は、企業内部の部門別・製品別の資源投入を記録・計算し、原価を財務会計や経営管理へ結び付ける技能です。<strong>材料等の投入から、仕掛品・製品・売上原価への移動</strong>を追うと、原価計算と仕訳の接点を確認できます。</p>
 <div class="sq-facts-contents" role="group" aria-label="自作例題へのリンク">
   <a href="#cost-flow">製造原価から売上原価を求める</a>
   <a href="#groups-and-grades">組別と等級別を見分ける</a>
@@ -113,6 +123,25 @@ details summary:active{background:var(--light);}
 <p>製品へ直接認識できるかという分類は、別の軸です。材料費にも間接材料費があり、経費にも直接経費があります。販売費・一般管理費は通常、製品原価へ含めず期間の費用とします。</p>
 <h2 id="cost-flow">一つの製品の原価を、決算書まで追う</h2>
 <section class="sq-facts-exercise"><h3>自作例題：製造費用100,000円は、全部今月の売上原価か</h3><p>編集部の架空例です。期首在庫0、当月の直接材料60,000円・直接労務費20,000円・製造間接費20,000円。10個を完成し、うち6個を販売、4個は未販売。仕掛品・仕損・原価差異はなく、全て同じ単価です。</p><details class="sq-facts-answer"><summary>解答・考え方を見る</summary><div><p>製造原価は60,000＋20,000＋20,000＝100,000円、1個10,000円。完成時に借方 製品100,000／貸方 仕掛品100,000と移します。</p><p>6個の販売原価は<strong>60,000円</strong>で、借方 売上原価60,000／貸方 製品60,000。未販売の4個<strong>40,000円</strong>は製品として資産に残ります。</p><p>売上原価60,000＋製品40,000＝100,000円です。製造で使った全額を、販売の有無に関係なく当期費用へ落とすわけではありません。ここへ売上や販売費の記録がつながり、損益計算書・貸借対照表の数値になります。</p></div></details></section>
+<section id="cost-calculator" class="sq-facts-exercise" aria-labelledby="cost-calculator-title">
+  <h3 id="cost-calculator-title">販売数を変えて、原価と在庫を計算する</h3>
+  <p>上の例と同じく、期首在庫と仕掛品は0で、完成品はすべて同じ単価とします。売上原価は製造原価×販売数÷完成数を1円単位に四捨五入し、残りを期末の製品在庫とします。</p>
+  <form id="cost-form" hidden>
+    <div class="cost-fields">
+      <label for="cost-total">製造原価の合計（円）
+        <input id="cost-total" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="100000" required>
+      </label>
+      <label for="cost-produced">完成数（個）
+        <input id="cost-produced" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="10" required>
+      </label>
+      <label for="cost-sold">販売数（個）
+        <input id="cost-sold" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="6" required>
+      </label>
+    </div>
+    <button type="submit">計算する</button>
+    <output id="cost-result" for="cost-total cost-produced cost-sold" aria-live="polite"></output>
+  </form>
+</section>
 <figure class="sq-facts-figure"><picture><source media="(max-width:600px)" srcset="images/boki2-kogyo-map-mobile.svg?v=20261102"><img src="images/boki2-kogyo-map.svg?v=20261102" alt="製造原価100,000円を完成品へ移し、販売6個60,000円と未販売4個40,000円を分ける図解" width="760" height="560" loading="lazy"></picture><figcaption>編集部作成。仮定・計算過程・一次資料は本文で確認できます。</figcaption></figure>
 <h2>計算の分類と学習の順序</h2>
 <p>原価分類→材料・労務費・経費→製造間接費→個別・総合→標準・直接原価・CVPという順は、編集部の学習案です。公式に決められた唯一の順番や習得期間ではありません。</p>
@@ -178,5 +207,35 @@ details summary:active{background:var(--light);}
 </footer>
 <script src="article-widgets.js?v=20261102-boki-sixth-five"></script>
 <script src="article-recommendations.js?v=20260813-diagram-thumb-v2"></script>
+<script>
+(() => {
+  const form = document.getElementById('cost-form');
+  const total = document.getElementById('cost-total');
+  const produced = document.getElementById('cost-produced');
+  const sold = document.getElementById('cost-sold');
+  const result = document.getElementById('cost-result');
+  const format = new Intl.NumberFormat('ja-JP');
+
+  form.addEventListener('input', () => {
+    sold.setCustomValidity('');
+    result.textContent = '';
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (sold.valueAsNumber > produced.valueAsNumber) {
+      sold.setCustomValidity('販売数は完成数以下で入力してください。');
+      sold.reportValidity();
+      return;
+    }
+
+    const salesCost = Math.round(total.valueAsNumber * sold.valueAsNumber / produced.valueAsNumber);
+    const inventory = total.valueAsNumber - salesCost;
+    result.textContent = `売上原価 ${format.format(salesCost)}円、期末の製品在庫 ${format.format(inventory)}円`;
+  });
+
+  form.hidden = false;
+})();
+</script>
 </body>
 </html>
