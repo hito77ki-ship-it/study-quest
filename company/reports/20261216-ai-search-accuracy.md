@@ -8,6 +8,8 @@
 - 代表記事の旧タイトルを現行の見出しに合わせ、木工房の独自例題で学べる工業簿記の入口を追加した。
 - 既存の計測記録からGoogleの生成AI専用レポートの表示と、GA4のChatGPT・Gemini経由セッションを別々に確認できた。今回の変更前の観測で、回答上の引用や変更の効果は集計していない。
 
-[GoogleのAI検索ガイド](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)  
-[OpenAIのクローラー案内](https://developers.openai.com/api/docs/bots)  
+[GoogleのAI検索ガイド](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+
+[OpenAIのクローラー案内](https://developers.openai.com/api/docs/bots)
+
 [Search Consoleの生成AI専用API](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)
