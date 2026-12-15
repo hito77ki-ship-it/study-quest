@@ -95,6 +95,7 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 - [簿記とFPはどっちがいい？](https://study-quest.net/boki-vs-fp.html): 目的・学習負担・仕事へのつながりから、最初に選ぶ資格を比較
 
 - [FP3級の勉強時間・独学合格スケジュール](https://study-quest.net/fp3.html): FP3級の全体像
+- [FP3級の教材は何年版を買えばいい？](https://study-quest.net/fp3-textbook-edition.html): 受検日と法令基準日から、教材の対応期間・追補を確認
 - [FP3級で学科・実技の片方だけ合格したら？](https://study-quest.net/fp3-partial-pass.html): 免除期限と残り1科目の申込み、両方免除申請
 - [ライフプランニングと資金計画](https://study-quest.net/fp3-lifeplanning.html)
 - [タックスプランニング](https://study-quest.net/fp3-tax.html)
