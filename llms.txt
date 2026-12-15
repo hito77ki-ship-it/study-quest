@@ -1,22 +1,14 @@
 # Study Quest（スタディクエスト）
 
-最終更新: 2026-09-12
+> 日本の資格試験に向けた学習ガイドと、勉強時間や次に取り組む課題を記録する無料Webアプリ。
 
-<!-- 掲載基準：独自の判断・一次情報、収益導線、カテゴリ入口、検索表示回数の順で代表記事を選定する。 -->
+最終更新: 2026-12-16
 
-> 資格試験の学習を、RPGのような冒険に変えるWebアプリと学習メディア。
-> 学習記録・レベルアップ・ボス討伐で「勉強が続かない」を解決する。
-> 記事はすべて、実際に受験した個人開発者（若葉・関西の大学3回生・日商簿記1級勉強中）が執筆している。
+運営者は若葉。日商簿記、FP、英検、TOEIC、司法書士などの独学者向けに、試験の条件、学習の進め方、自作の判断表や例題を公開している。記事ごとの署名を参照。試験団体などの一次資料に基づく制度情報、編集部の自作例、掲載者の学習経験を区別している。
 
-Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公認会計士など、日本の主要な資格試験の
-独学者に向けた学習ガイドを公開している。記事は「試験の全体像」→「級別ガイド」→「論点別の詳細解説」
-→「つまずき・挫折からの立て直し」の4層構造で整理されている。
-
-特に日商簿記（3級・2級・1級）の論点別解説が中核で、仕訳の考え方から決算整理・工業簿記・連結会計まで、
-実際につまずいた箇所を起点に書かれた記事が揃っている。
-
-サイトURL: https://study-quest.net/
-運営者情報: https://study-quest.net/about.html
+- [サイトのトップ](https://study-quest.net/): 資格別のガイドと新着・変更情報
+- [運営者情報と記事の作成方針](https://study-quest.net/about.html)
+- [開発・運営日誌](https://study-quest.net/development-log.html): 記事やアプリを変更した理由、作業の担当、検証結果
 
 ## ITの論点学習
 
@@ -27,7 +19,7 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 ## アプリ
 
 - [Study Questアプリの使い方](https://study-quest.net/app-guide.html): 資格や勉強法を記事で決めた後に、学習時間と次にやることを記録する無料Webアプリの使い方・向く場面
-- [Study Quest 本体](https://study-quest.net/app.html): 学習時間の記録をRPGのレベルアップ・装備・ボス討伐として可視化する無料Webアプリ。登録不要・ブラウザ完結・データはlocalStorageに保存
+- [Study Questの学習記録アプリ](https://study-quest.net/app.html): ゲストの記録は利用中のブラウザに保存。Googleアカウントでログインするとクラウド保存と端末間同期を利用できる。保存方法はプライバシーポリシーを参照
 
 ## 日商簿記（全体・入門）
 
@@ -57,24 +49,25 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 
 ## 日商簿記2級（論点別・試験対策）
 
-- [簿記2級の勉強時間・独学合格ロードマップ](https://study-quest.net/boki2.html): 2級全体の学習計画
-- [決算整理・財務諸表作成の第3問対策](https://study-quest.net/boki2-kessan.html): 配点の大きい第3問の攻略
+- [簿記2級の独学計画｜2026・2027年度の範囲と学習時間を自分で組む](https://study-quest.net/boki2.html): 試験範囲、工業簿記と商業簿記の順序、使える学習時間から独学計画を組む
+- [簿記2級の決算整理｜仕訳・利益・貸借対照表を同じ数値例で検算](https://study-quest.net/boki2-kessan.html): 一つの数値例を使って決算整理の仕訳から財務諸表まで照合する
 - [CVP分析と損益分岐点](https://study-quest.net/boki2-cvp.html): 数字を置き換えて目標利益まで確認する
 - [簿記2級の労務費](https://study-quest.net/boki2-roumuhi.html): 労務費の計算と判断ツール
 - [簿記2級の連結会計とは？連結修正仕訳とのれん](https://study-quest.net/boki2-renketsu.html): 資本連結・のれん・非支配株主持分の仕組み
 - [連結会計、捨てるべき？心が折れそうな人のための「部分点」戦略](https://study-quest.net/boki2-renketsu-suteru.html): 配点構造から逆算して部分点を取りにいく現実的な戦略
+- [工業簿記とは｜商業簿記との接点と原価の流れを自作例で確認](https://study-quest.net/boki2-kogyo.html): 製造原価10万円が売上原価と製品に分かれる流れと、組別・等級別の違いを木工房の自作例で確認する
 - [工業簿記の演習ロードマップ](https://study-quest.net/boki2-kogyo-enshu.html): 材料費からCVP分析までの演習順序
 - [製造間接費・予定配賦・配賦差異](https://study-quest.net/boki2-seizo-kansetsuhi.html): 工業簿記の頻出論点
 - [ネット試験（CBT）vs 統一試験（紙）徹底比較](https://study-quest.net/boki2-cbt-vs-paper.html): どちらの方式で受験すべきかの判断材料
-- [簿記2級ネット試験の時間配分と解く順番](https://study-quest.net/boki2-net-test.html): CBT本番で画面問題と手書き計算を切り替えるための実戦的な進め方
+- [簿記2級ネット試験の受験前チェック｜申込経路・休止期間・入力例](https://study-quest.net/boki2-net-test.html): 受験前に申込経路、施行休止期間、入力方法を確認する
 - [Mac・iPadで簿記を勉強している人へ](https://study-quest.net/boki-net-test-mac-ipad.html): 自宅学習の端末環境とネット試験本番の操作環境との差を埋める準備
 - [簿記2級を始めたら3級を忘れていた人へ](https://study-quest.net/boki2-3kyu-fukushu.html): 全範囲をやり直さず、2級で戻るべき3級論点を依存関係から選ぶ
-- [試験日程と最速3ヶ月合格ロードマップ](https://study-quest.net/boki2-next-exam.html): 直近の試験日程と逆算スケジュール
+- [簿記2級の試験日程｜2026年度の休止期間と12週間の計画例](https://study-quest.net/boki2-next-exam.html): 年度別の日程と施行休止を確認し、試験日から学習計画を立てる
 
 ## 日商簿記1級
 
 - [日商簿記1級の独学合格ガイド](https://study-quest.net/boki1.html): 難易度・必要時間・学習順序
-- [簿記1級・次の試験日程と最速ロードマップ](https://study-quest.net/boki1-next-exam.html): 年2回の試験に向けた計画
+- [日商簿記1級の試験日程と学習ロードマップ｜申込・年度・演習の確認](https://study-quest.net/boki1-next-exam.html): 申込みから試験日までの日程と演習の進め方を確認する
 - [成果連結｜未実現利益の消去](https://study-quest.net/boki1-renketsu-seika.html): 2級の連結会計からの発展論点
 - [社債｜定額法と利息法の違い](https://study-quest.net/boki1-shasai-teigaku-vs-risokuho.html): 償却原価法の2つの方法の使い分け
 - [退職給付会計｜簡便法と原則法の違い](https://study-quest.net/boki1-taishoku-kanbenho-vs-gensokuho.html)
@@ -84,8 +77,8 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 
 - [勉強が続かない挫折する人の4タイプ診断](https://study-quest.net/boki-zasetsu-type.html): タイプ別の乗り越え方
 - [電卓の打ち間違い・桁ミスをなくす「ミス記録ノート」の作り方](https://study-quest.net/boki-careless-miss.html): ケアレスミスを根性論ではなく記録で減らす方法
-- [仕訳はわかるのに過去問になると解けない](https://study-quest.net/boki2-oyoryoku-kabe.html): 理解と得点力のギャップを埋める演習法
-- [模試はできるのに本番で解けない人の弱点診断チェックリスト](https://study-quest.net/boki2-moshi-honban.html)
+- [簿記2級で仕訳から総合問題へ進む練習｜売掛金の残高を自作例で検算](https://study-quest.net/boki2-oyoryoku-kabe.html): 総合問題で売掛金残高を求め、仕訳から集計までを検算する
+- [簿記2級の模試と本番の点差｜比較条件と失点を分ける記録シート](https://study-quest.net/boki2-moshi-honban.html): 模試と本番の条件を揃え、失点した工程を記録する
 - [簿記2級に落ちた…次どうする？](https://study-quest.net/boki2-ochita.html): 不合格後の原因分析と再挑戦の設計
 - [簿記3級に落ちた後の立て直し](https://study-quest.net/boki3-ochita.html): 不合格直後に原因を分け、2級へ進むか再受験するかを判断する材料
 - [簿記3級の次に取る資格は？FP3級 vs 簿記2級](https://study-quest.net/boki3-next.html)
@@ -94,7 +87,7 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 
 - [簿記とFPはどっちがいい？](https://study-quest.net/boki-vs-fp.html): 目的・学習負担・仕事へのつながりから、最初に選ぶ資格を比較
 
-- [FP3級の勉強時間・独学合格スケジュール](https://study-quest.net/fp3.html): FP3級の全体像
+- [FP3級の独学準備｜CBTの6分野と家計比較の自作例](https://study-quest.net/fp3.html): 学科・実技の合格基準、CBTの準備、6分野の学習と家計比較の自作例
 - [FP3級の教材は何年版を買えばいい？](https://study-quest.net/fp3-textbook-edition.html): 受検日と法令基準日から、教材の対応期間・追補を確認
 - [FP3級で学科・実技の片方だけ合格したら？](https://study-quest.net/fp3-partial-pass.html): 免除期限と残り1科目の申込み、両方免除申請
 - [ライフプランニングと資金計画](https://study-quest.net/fp3-lifeplanning.html)
@@ -106,7 +99,7 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 
 - [TOEICの勉強法・スコア別攻略](https://study-quest.net/toeic.html): 目標スコアから逆算する学習法
 - [TOEFL iBTの独学スコアアップ戦略](https://study-quest.net/toefl.html): 2026年のスコア表示変更を踏まえた4技能対策
-- [英検2級の勉強法・合格スケジュール](https://study-quest.net/eiken.html): 一次・二次試験の全体像
+- [英検の級別案内｜8つの級・CSE・従来型とS-CBTを確認](https://study-quest.net/eiken.html): 英検の級ごとの構成と受験方式、目的に合う級の選び方を確認する
 - [英検2級の詳細攻略](https://study-quest.net/eiken2.html): 要約・英作文・面接の対策
 - [英検3級の勉強法](https://study-quest.net/eiken3.html): 中学英語からの合格手順
 - [英検3級の頻出文法](https://study-quest.net/eiken3-grammar.html): 名詞・関係代名詞・間接疑問文の整理
@@ -132,21 +125,21 @@ Study Questは日商簿記・FP・宅建・司法書士・TOEIC・英検・公�
 
 ## 資格の選び方・ランキング
 
-- [社会人におすすめの資格ランキング2026](https://study-quest.net/osusume-shikaku.html)
+- [社会人の資格の選び方｜10候補の制度と目的別の判断シート](https://study-quest.net/osusume-shikaku.html): 制度と仕事・学びの目的から社会人向けの資格候補を比較する
 - [社労士と行政書士の比較](https://study-quest.net/sharoshi-vs-gyosei.html): 合格率ではなく1年後の仕事から逆算
 - [ITパスポートと基本情報技術者の比較](https://study-quest.net/itp-vs-fe.html): 2週間の学習記録で選択を判断
-- [独学で取れる資格ランキング2026](https://study-quest.net/dokugaku-shikaku.html)
-- [コスパがいい資格ランキング10選](https://study-quest.net/cospa-shikaku.html)
-- [転職に有利な資格ランキング10選](https://study-quest.net/tenshoku-shikaku.html)
-- [就活で強い資格ランキング10選](https://study-quest.net/shukatsu-shikaku.html)
+- [独学で学ぶ資格12候補｜受験条件と教材・練習の不足を点検](https://study-quest.net/dokugaku-shikaku.html): 独学で準備する候補を、受験条件と教材・演習環境から絞る
+- [資格のコスパを比較する10候補｜受験条件と総費用の自作計算例](https://study-quest.net/cospa-shikaku.html): 受験料・教材費などの総費用を自作例で確認する
+- [転職の資格選び｜経験・募集条件と費用を比較する自作例](https://study-quest.net/tenshoku-shikaku.html): 応募先の条件、現在の経験、資格にかかる費用から判断する
+- [就活の資格選び｜応募条件・提出期限と面接で説明する自作例](https://study-quest.net/shukatsu-shikaku.html): 応募条件と期限を確認し、学んだ内容を面接で説明する
 - [資格一覧](https://study-quest.net/shikaku-list.html): サイトで扱っている全資格の一覧
 
 ## 大学生向け
 
-- [大学の簿記・会計の講義は「神ボーナスステージ」](https://study-quest.net/univ-boki-units.html): 大学の授業と資格勉強を重ねる方法
+- [大学の簿記授業と資格勉強｜評価条件・試験範囲・質問をつなぐ](https://study-quest.net/univ-boki-units.html): 大学の簿記授業の評価条件と資格試験の範囲を確認する
 - [大学生が資格勉強を続ける方法](https://study-quest.net/daigakusei-keizoku.html): 授業・バイト・就活との両立
 - [大学生は資格勉強を2つ以上併用すべき？1つに絞るべき？](https://study-quest.net/daigakusei-shikaku-heiyou.html)
-- [将来から逆算する最強の資格戦略](https://study-quest.net/univ-qualification-strategy.html)
+- [大学生の資格選び｜志望分野・募集条件・自分の証拠から考える](https://study-quest.net/univ-qualification-strategy.html): 志望先の募集条件と自分が説明できる学習経験から資格を選ぶ
 
 ## Optional
 
