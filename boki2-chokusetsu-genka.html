@@ -10,10 +10,10 @@
   <link rel="canonical" href="https://study-quest.net/boki2-chokusetsu-genka.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>直接原価計算と全部原価計算｜在庫の固定費と2期間の利益を検算｜スタディクエスト</title>
-<meta name="description" content="変動製造費と販売費、固定費調整を区別。100個生産・80個販売の自作例で利益差12,000円を期末在庫へ照合し、翌期売却後の利益合計まで確認。">
+<meta name="description" content="100個生産・80個販売の利益差12,000円と翌期の利益を検算。月初と月末の在庫が同じ20個でも利益が異なる理由を、工房の挿絵と自作例で解説します。">
 <meta name="keywords" content="直接原価計算とは 簿記2級,CVP分析,損益分岐点,貢献利益,固定費 変動費">
 <meta property="og:title" content="直接原価計算と全部原価計算｜在庫の固定費と2期間の利益を検算">
-<meta property="og:description" content="変動製造費と販売費、固定費調整を区別。100個生産・80個販売の自作例で利益差12,000円を期末在庫へ照合し、翌期売却後の利益合計まで確認。">
+<meta property="og:description" content="100個生産・80個販売の利益差12,000円と翌期の利益を検算。月初と月末の在庫が同じ20個でも利益が異なる理由を、工房の挿絵と自作例で解説します。">
 <meta property="og:url" content="https://study-quest.net/boki2-chokusetsu-genka.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://study-quest.net/screenshots/ogp_logo.png">
@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "直接原価計算と全部原価計算｜在庫の固定費と2期間の利益を検算", "image": "https://study-quest.net/screenshots/ogp_logo.png", "description": "変動製造費と販売費、固定費調整を区別。100個生産・80個販売の自作例で利益差12,000円を期末在庫へ照合し、翌期売却後の利益合計まで確認。", "url": "https://study-quest.net/boki2-chokusetsu-genka.html", "datePublished": "2026-05-09", "dateModified": "2026-11-02", "author": {"@type": "Person", "name": "若葉"}, "publisher": {"@type": "Organization", "name": "スタディクエスト", "url": "https://study-quest.net/", "logo": {"@type": "ImageObject", "url": "https://study-quest.net/icons/icon.svg"}}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "直接原価計算と全部原価計算｜在庫の固定費と2期間の利益を検算", "image": "https://study-quest.net/screenshots/ogp_logo.png", "description": "100個生産・80個販売の利益差12,000円と翌期の利益を検算。月初と月末の在庫が同じ20個でも利益が異なる理由を、工房の挿絵と自作例で解説します。", "url": "https://study-quest.net/boki2-chokusetsu-genka.html", "datePublished": "2026-05-09", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "若葉"}, "publisher": {"@type": "Organization", "name": "スタディクエスト", "url": "https://study-quest.net/", "logo": {"@type": "ImageObject", "url": "https://study-quest.net/icons/icon.svg"}}}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}:root{--green:#8CC63F;--green2:#6AAF2B;--text:#1A202C;--muted:#718096;--border:#E2E8F0;--light:#F7FAFC}
@@ -44,7 +44,7 @@ details summary:active{background:var(--light);}
 @media(prefers-reduced-transparency:reduce){nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "直接原価計算は直接費だけを集める方法ですか？", "acceptedAnswer": {"@type": "Answer", "text": "変動費と固定費による区分です。変動する間接製造費も製品原価に含め、変動販売費は製品の在庫原価と分けます。"}}, {"@type": "Question", "name": "全部原価と直接原価の利益差は何で検算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "本例は配賦差異等がなく、全部原価利益＝直接原価利益＋期末在庫の固定製造費−期首在庫の固定製造費で照合します。第1期の差は20個×600円＝12,000円です。"}}, {"@type": "Question", "name": "直接原価の損益を固定費調整なしで財務報告に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "原価計算基準30は、会計年度末に固定費を期末仕掛品・製品と当年度の売上品へ配賦する取扱いを示しています。内部の利益計画用の表示と区別します。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "在庫数が同じなら営業利益も一致しますか？", "acceptedAnswer": {"@type": "Answer", "text": "この例では月初と月末の在庫に含まれる固定製造費の総額を比べます。例題4ではどちらも20個ですが、1個あたり600円から500円に変わるため、全部原価計算の営業利益が2,000円小さくなります。"}}, {"@type": "Question", "name": "直接原価計算は直接費だけを集める方法ですか？", "acceptedAnswer": {"@type": "Answer", "text": "変動費と固定費による区分です。変動する間接製造費も製品原価に含め、変動販売費は製品の在庫原価と分けます。"}}, {"@type": "Question", "name": "全部原価と直接原価の利益差は何で検算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "本例は配賦差異等がなく、全部原価利益＝直接原価利益＋期末在庫の固定製造費−期首在庫の固定製造費で照合します。第1期の差は20個×600円＝12,000円です。"}}, {"@type": "Question", "name": "直接原価の損益を固定費調整なしで財務報告に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "原価計算基準30は、会計年度末に固定費を期末仕掛品・製品と当年度の売上品へ配賦する取扱いを示しています。内部の利益計画用の表示と区別します。"}}]}
 </script>
 <style>/* 一次情報と自作例題：本文と同じテーマ変数で表示 */
 .sq-facts-note,.sq-facts-exercise,.sq-facts-sources{background:var(--sq-surface,#fff);color:var(--sq-text,#1A202C);border:1px solid var(--sq-border,#CBD5E1);border-radius:12px;padding:20px;margin:24px 0;overflow-wrap:anywhere}
@@ -59,17 +59,19 @@ details summary:active{background:var(--light);}
 
 .sq-facts-table table{width:100%;border-collapse:collapse;font-size:13px}.sq-facts-table th{text-align:left;padding:10px;background:var(--sq-accent,#8CC63F);color:var(--sq-cta-text-strong,#10200A)}.sq-facts-table td{padding:10px;border-bottom:1px solid var(--sq-border,#CBD5E1);vertical-align:top;color:var(--sq-text,#1A202C)}.sq-facts-table tr:nth-child(even) td{background:var(--sq-surface-soft,#F7FAFC)}.sq-facts-contents a{scroll-margin-top:100px}.container h2[id]{scroll-margin-top:100px}
 
+.stock-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 12px}.stock-scenes figure{margin:0}.stock-scenes img{display:block;width:100%;height:auto;border-radius:10px}.stock-scenes figcaption{font-size:15px;line-height:1.8;margin-top:10px}.container .stock-credit{font-size:14px}.container #stock-check{scroll-margin-top:96px}
+@media(max-width:640px){.stock-scenes{grid-template-columns:1fr}}
 .container .sq-facts-table table{width:100%;min-width:0;table-layout:fixed}.container .sq-facts-table .sq-table-scroll{margin:0;overflow-x:visible}
 </style>
 </head>
 <body>
 <nav><div class="nav-inner"><a class="nav-logo" href="index.html">⚔ スタディクエスト</a><a class="nav-cta" href="app.html">無料で始める</a></div></nav>
-<main class="container"><div class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="boki2.html">簿記2級</a></div><p class="meta">簿記2級 | 公開：2026年5月9日 | 更新日：2026年11月2日</p><h1>直接原価計算と全部原価計算｜在庫の固定費と2期間の利益を検算</h1><p class="meta">著者：若葉／スタディクエスト編集部</p><p>直接原価計算は、製品原価に変動製造原価を集計し、固定製造費を期間費用として扱う方法です。<strong>直接費だけを集める計算ではなく、変動・固定という分類</strong>を使います。全部原価計算との利益差を理解するには、在庫に含まれる固定製造費を期首から期末まで追います。</p>
+<main class="container"><div class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="boki2.html">簿記2級</a></div><p class="meta">簿記2級 | 公開：2026年5月9日 | 更新日：2026年12月16日</p><h1>直接原価計算と全部原価計算｜在庫の固定費と2期間の利益を検算</h1><p class="meta">著者：若葉／スタディクエスト編集部</p><p>直接原価計算は、製品原価に変動製造原価を集計し、固定製造費を期間費用として扱う方法です。<strong>直接費だけを集める計算ではなく、変動・固定という分類</strong>を使います。全部原価計算との利益差を理解するには、在庫に含まれる固定製造費を期首から期末まで追います。</p>
 <div class="sq-facts-note"><strong>この例の条件</strong><p>以下は編集部の架空例です。製品は1種類、仕掛品・仕損・配賦差異・税金はなく、固定製造費を生産数量へ均等に配賦します。実務のすべての固定費の配賦や操業度差異を説明する例ではありません。</p></div>
 <h2>変動製造費と変動販売費を分ける</h2>
 <div class="sq-facts-table"><table><thead><tr><th scope="col">費用</th><th scope="col">全部原価計算</th><th scope="col">直接原価計算</th></tr></thead><tbody><tr><td>変動製造費</td><td>製品原価に含める</td><td>製品原価に含める</td></tr><tr><td>固定製造費</td><td>製品原価へ配賦する</td><td>期間費用とする</td></tr><tr><td>変動販売費</td><td>販売費として扱う</td><td>貢献利益を求める際に売上から控除</td></tr><tr><td>固定販売費・一般管理費</td><td>期間費用</td><td>期間費用</td></tr></tbody></table></div>
 <p>原価計算基準30は、変動直接費だけでなく変動間接費も部門へ集計する方法を認めています。一方、変動する販売手数料まで製品の在庫原価に入れる、という意味ではありません。直接・間接、製造・販売、変動・固定の3つの区分を混ぜないようにします。</p>
-<h2>自作例：100個作って80個売る</h2>
+<h2 id="first-month">自作例：100個作って80個売る</h2>
 <p>期首在庫なし。販売単価2,000円、1個の変動製造費1,000円、販売1個あたりの変動販売費200円。当期固定製造費60,000円、固定販売費10,000円です。100個を完成し80個を販売、期末製品20個とします。</p>
 <div class="sq-facts-table"><table><thead><tr><th scope="col">第1期（円）</th><th scope="col">全部原価計算</th><th scope="col">直接原価計算</th></tr></thead><tbody><tr><td>売上高：2,000×80</td><td>160,000</td><td>160,000</td></tr><tr><td>売上原価</td><td>128,000</td><td>80,000（変動製造費）</td></tr><tr><td>変動販売費：200×80</td><td>16,000</td><td>16,000</td></tr><tr><td>固定製造費の別掲費用</td><td>売上原価に48,000を含む</td><td>60,000</td></tr><tr><td>固定販売費</td><td>10,000</td><td>10,000</td></tr><tr><td>営業利益</td><td>6,000</td><td>−6,000</td></tr></tbody></table></div>
 <section class="sq-facts-exercise"><h3>例題1：売上原価128,000円はどう求める？</h3><p>全部原価計算の1個の製造原価、期末製品、営業利益を検算してください。</p><details class="sq-facts-answer"><summary>解答・考え方を見る</summary><div><p>固定製造費の単位額は60,000÷100＝600円。1個の製造原価は1,000＋600＝<strong>1,600円</strong>。売上原価は1,600×80＝128,000円、期末製品は1,600×20＝<strong>32,000円</strong>です。</p><p>160,000−128,000−16,000−10,000＝<strong>6,000円</strong>。直接原価計算では期末製品20,000円、貢献利益160,000−80,000−16,000＝64,000円から、固定費70,000円を引いて<strong>−6,000円</strong>です。</p></div></details></section>
@@ -80,12 +82,40 @@ details summary:active{background:var(--light);}
 <h2>翌期に在庫を全部売ると、その差はどうなる？</h2>
 <p>第2期は追加生産なしで、期首製品20個を同じ単価2,000円で全量販売します。変動販売費は1個200円、説明を絞るため<strong>第2期の新たな固定製造費・固定販売費は0</strong>と仮定します。実際の操業停止時の費用が常に0という意味ではありません。</p>
 <section class="sq-facts-exercise"><h3>例題3：2期間の利益合計を検算</h3><p>第2期の全部原価・直接原価の営業利益と、2期合計を求めてください。</p><details class="sq-facts-answer"><summary>解答・考え方を見る</summary><div><p>売上40,000円、変動販売費4,000円。全部原価は期首製品32,000円が売上原価なので、40,000−32,000−4,000＝<strong>4,000円</strong>。直接原価は期首製品20,000円が売上原価なので、<strong>16,000円</strong>です。</p><p>全部原価の第2期利益＝16,000＋期末固定費0−期首固定費12,000＝4,000円。</p><p>2期合計は全部原価6,000＋4,000＝<strong>10,000円</strong>、直接原価−6,000＋16,000＝<strong>10,000円</strong>で一致します。当期の利益差を、そのまま全期間の利益差と考えません。</p></div></details></section>
+<h2 id="same-stock">月初も月末も在庫は20個。利益は同じになる？</h2>
+<p>木製スマホスタンドの工房で、店長が「今月は作った分と同じ数が売れた。棚の在庫も20個のままだから、どちらの計算でも利益は同じかな」と尋ねました。まず、<strong>月末に残った20個はいつ作ったものか</strong>を確かめましょう。</p>
+<p>編集部の自作例です。<a href="#first-month">第1期の例</a>を前月とし、例題3とは別の翌月を考えます。同じ会計年度内の月次比較です。前月の製品から先に売る先入先出を仮定します。</p>
+<div class="stock-scenes">
+  <figure><img src="images/boki2-fixed-inventory.webp" alt="木製スマホスタンドの完成品を棚の前で確認する工房の二人" width="960" height="640" loading="lazy"><figcaption><strong>月初の棚</strong>　前月に作った20個が残っています。前月の固定製造費は1個あたり600円です。</figcaption></figure>
+  <figure><img src="images/boki2-fixed-release.webp" alt="一人が棚からスタンドを取り出し、もう一人が出荷用の箱を開いている様子" width="960" height="640" loading="lazy"><figcaption><strong>今月の出荷</strong>　前月の20個をすべて出し、今月作った120個からも100個を出荷します。残りは今月製の20個です。</figcaption></figure>
+</div>
+<p class="stock-credit">挿絵は運営者が簿記指導用にAIで作成した架空の工房です。計算には本文の数量を使ってください。</p>
+<p><a href="#stock-check">例題4で店長への答えを確かめる</a></p>
+<section class="sq-facts-exercise" id="stock-check">
+<h3>例題4　同じ20個に含まれる固定製造費を比べよう</h3>
+<p>今月は120個を完成し、120個を販売しました。販売単価は2,000円、変動製造費は1個1,000円、変動販売費は販売1個につき200円です。今月も固定製造費は60,000円、固定販売費は10,000円です。</p>
+<p>製品は1種類で、仕掛品・仕損・配賦差異はありません。各月の固定製造費をその月の完成品に均等に配賦します。今月の営業利益は、全部原価計算と直接原価計算のどちらがいくら大きいでしょうか。</p>
+<details class="sq-facts-answer"><summary>在庫の内訳と営業利益を照合する</summary>
+<div>
+<p><strong>直接原価計算のほうが2,000円大きくなります。</strong>月初と月末では、棚にある製品がすべて入れ替わっています。</p>
+<div class="sq-facts-table"><table>
+<thead><tr><th scope="col">製品</th><th scope="col">固定製造費<br>（円÷個）</th><th scope="col">在庫20個分</th></tr></thead>
+<tbody><tr><th scope="row">月初<br>前月製</th><td>60,000÷100<br>＝600円</td><td>12,000円</td></tr>
+<tr><th scope="row">月末<br>今月製</th><td>60,000÷120<br>＝500円</td><td>10,000円</td></tr></tbody>
+</table></div>
+<p>全部原価計算では、前月から持ち越した12,000円が今月の売上原価に入ります。一方、今月の固定製造費のうち翌月に持ち越すのは10,000円。差し引き2,000円だけ今月の費用が多くなり、その分だけ利益が小さくなります。</p>
+<p><strong>直接原価計算</strong>　1個の貢献利益は2,000−1,000−200＝800円。営業利益は800×120−60,000−10,000＝<strong>26,000円</strong>です。</p>
+<p><strong>全部原価計算</strong>　売上原価は前月製20個×1,600円＋今月製100個×1,500円＝182,000円。営業利益は240,000−182,000−24,000−10,000＝<strong>24,000円</strong>です。</p>
+<p>検算すると、26,000＋10,000−12,000＝24,000円。固定販売費は両方とも今月の費用なので、在庫の調整には含めません。</p>
+<p>店長には「在庫は同じ20個ですが、1個に含まれる固定製造費が600円から500円に下がりました。月末に持ち越す額が2,000円減っています」と説明できます。</p>
+</div></details>
+</section>
 <h2>財務諸表作成と固定費調整</h2>
 <p>原価計算基準30は、直接原価計算を行う場合も、会計年度末に当該会計期間の固定費を期末仕掛品・製品・当年度の売上品へ配賦する取扱いを示しています。内部の利益計画用の直接原価の損益を、<strong>固定費調整なしでそのまま財務報告へ使える</strong>と説明しないようにします。</p>
 <h2>貢献利益からCVPへ進む</h2>
 <p>既存の別例で、売上1,200,000円、変動費720,000円、固定費360,000円なら、貢献利益480,000円、貢献利益率40％、営業利益120,000円です。費用構造が一定の範囲では、損益分岐点売上高は360,000÷0.4＝900,000円で、そこで利益は0になります。目標利益・端数・安全余裕率は<a href="boki2-cvp.html">CVP分析の自作例</a>で確かめられます。</p>
 <p>解き直しでは「販売数量／生産数量／期首・期末在庫／在庫中の固定製造費／配賦差異の有無」を記録してください。生産と販売が同じかどうかだけで、複数期の在庫や利益差を判断しないことも大切です。</p>
-<section id="sources" class="sq-facts-sources"><h2>確認した一次資料</h2><p>最終確認：2026年11月2日。公式の基準・制度と、編集部の架空例・学習提案を分けています。</p><ul><li><a href="https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156" target="_blank" rel="noopener">ASBJ掲載：企業会計審議会・原価計算基準8・30・37</a></li><li><a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">日本商工会議所：工業簿記区分表2ページ・直接原価計算と固定費調整</a></li></ul></section><section class="sq-facts-faq"><h2>よくある質問</h2><details class="sq-facts-answer"><summary>直接原価計算は直接費だけを集める方法ですか？</summary><p>変動費と固定費による区分です。変動する間接製造費も製品原価に含め、変動販売費は製品の在庫原価と分けます。</p></details><details class="sq-facts-answer"><summary>全部原価と直接原価の利益差は何で検算しますか？</summary><p>本例は配賦差異等がなく、全部原価利益＝直接原価利益＋期末在庫の固定製造費−期首在庫の固定製造費で照合します。第1期の差は20個×600円＝12,000円です。</p></details><details class="sq-facts-answer"><summary>直接原価の損益を固定費調整なしで財務報告に使えますか？</summary><p>原価計算基準30は、会計年度末に固定費を期末仕掛品・製品と当年度の売上品へ配賦する取扱いを示しています。内部の利益計画用の表示と区別します。</p></details></section><section><h2>次に確認する記事</h2><ul><li><a href="boki2-cvp.html">CVP分析の条件と自作例</a></li><li><a href="boki2-seizo-kansetsuhi.html">製造間接費の配賦条件</a></li><li><a href="boki2.html">簿記2級の学習ガイド</a></li></ul></section><div class="sq-facts-note"><strong>今日確認したことを記録する</strong><p>使った条件と、次に確かめる論点を学習メモへ残せます。</p><a href="app.html">Study Questで学習を記録する →</a></div></main>
+<section id="sources" class="sq-facts-sources"><h2>確認した一次資料</h2><p>最終確認：2026年12月16日。公式の基準・制度と、編集部の架空例・学習提案を分けています。</p><ul><li><a href="https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156" target="_blank" rel="noopener">ASBJ掲載：企業会計審議会・原価計算基準8・30・37</a></li><li><a href="https://www.kentei.ne.jp/bookkeeping/exam-list" target="_blank" rel="noopener">日本商工会議所：2026年度に適用する出題区分表</a></li><li><a href="https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen.pdf" target="_blank" rel="noopener">工業簿記・原価計算（PDF）2ページ・第十五「直接原価計算」</a></li></ul></section><section class="sq-facts-faq"><h2>よくある質問</h2><details class="sq-facts-answer"><summary>在庫数が同じなら営業利益も一致しますか？</summary><p>この例では月初と月末の在庫に含まれる固定製造費の総額を比べます。例題4ではどちらも20個ですが、1個あたり600円から500円に変わるため、全部原価計算の営業利益が2,000円小さくなります。</p></details><details class="sq-facts-answer"><summary>直接原価計算は直接費だけを集める方法ですか？</summary><p>変動費と固定費による区分です。変動する間接製造費も製品原価に含め、変動販売費は製品の在庫原価と分けます。</p></details><details class="sq-facts-answer"><summary>全部原価と直接原価の利益差は何で検算しますか？</summary><p>本例は配賦差異等がなく、全部原価利益＝直接原価利益＋期末在庫の固定製造費−期首在庫の固定製造費で照合します。第1期の差は20個×600円＝12,000円です。</p></details><details class="sq-facts-answer"><summary>直接原価の損益を固定費調整なしで財務報告に使えますか？</summary><p>原価計算基準30は、会計年度末に固定費を期末仕掛品・製品と当年度の売上品へ配賦する取扱いを示しています。内部の利益計画用の表示と区別します。</p></details></section><section><h2>次に確認する記事</h2><ul><li><a href="boki2-cvp.html">CVP分析の条件と自作例</a></li><li><a href="boki2-seizo-kansetsuhi.html">製造間接費の配賦条件</a></li><li><a href="boki2.html">簿記2級の学習ガイド</a></li></ul></section><div class="sq-facts-note"><strong>今日確認したことを記録する</strong><p>使った条件と、次に確かめる論点を学習メモへ残せます。</p><a href="app.html">Study Questで学習を記録する →</a></div></main>
 <footer><div><a href="index.html">ホーム</a><a href="shikaku-list.html">資格一覧</a><a href="boki2.html">簿記2級</a><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></div><p>&copy; 2026 スタディクエスト</p></footer>
 <script src="article-widgets.js?v=20261102-boki-fourth-five"></script>
 <script src="article-recommendations.js?v=20260813-diagram-thumb-v2"></script>
