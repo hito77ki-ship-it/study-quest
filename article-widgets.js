@@ -191,7 +191,7 @@ const ARTICLES = {
   'boki2-hikiatekin.html': {label:"簿記2級", title:"引当金の仕訳｜貸倒の差額補充と退職給付の残高を自作例で確認", thumb:"images/boki2-hikiatekin-map.svg?v=20261102", dialogue:false},
   'boki3-genkin.html':  {label:"簿記3級", title:"現金・当座預金の仕訳｜小切手3パターンと残高を自作例で照合", thumb:"images/boki3-genkin-verified.svg?v=20261103", dialogue:false},
   'boki3-kafusoku.html':{label:"簿記3級", title:"現金過不足の仕訳｜原因判明で残高が逆転する自作例まで確認", thumb:"images/study-quest-boki-category.webp", dialogue:false},
-  'boki3-kashidaore.html':{label:"簿記3級", title:"貸倒引当金の計算と仕訳｜差額補充・貸倒れ・回収を3例で確認", thumb:"images/study-quest-boki-category.webp", dialogue:false},
+  'boki3-kashidaore.html':{label:"簿記3級", title:"貸倒引当金の計算と仕訳｜差額補充・貸倒れ・回収の年度別例題", thumb:"images/study-quest-boki-category.webp", dialogue:false},
   'boki3-genka.html':   {label:"簿記3級", title:"減価償却の定額法｜費用配分・月割り・取得原価の逆算を3例で確認", thumb:"images/study-quest-boki-category.webp", dialogue:false},
   'boki3-keika.html':   {label:"簿記3級", title:"経過勘定の仕訳｜前払・未払・前受・未収と再振替を5例で検算", thumb:"images/boki3-keika-verified.svg?v=20261103", dialogue:false},
   'boki3-keika2.html':  {label:"簿記3級", title:"毎年同額の前払保険料｜18か月になる条件を残高で確認", thumb:"images/boki3-keika2-verified.svg?v=20261103", dialogue:false},
@@ -3319,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '8b3288a00bece59ea8119b3913f57b204b290820181b83ec312ee70e46a74d38';
+const SEARCH_DATA_REVISION = 'da9122e04af6c7d263ba116e5244c89a7b5eabe05877b6494da452cc29ff9481';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
