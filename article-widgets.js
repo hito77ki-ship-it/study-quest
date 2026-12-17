@@ -170,6 +170,7 @@ const ARTICLES = {
   'toefl.html':                {label:'TOEFL',       title:'TOEFL iBTの独学スコアアップ戦略', thumb:'images/toefl-strategy-map.svg'},
   'eiken1.html':               {label:"英検1級", title:"英検1級の要約・論述・スピーチ｜90〜110語と3理由を確認", thumb:"images/article-diagrams/eiken1.svg?v=20261103", dialogue:false, hero:false},
   'fp3.html':                  {label:"FP3級", title:"FP3級の独学準備｜CBTの6分野と家計比較の自作例", thumb:"images/article-diagrams/fp3.svg?v=20261103", dialogue:false, hero:false},
+  'fp3-same-day.html':         {label:'FP3級', title:'FP3級は学科・実技を同じ日に受ける？ 別日に分ける？', thumb:'images/study-quest-fp-category.jpg', dialogue:false, hero:false, authorBox:false},
   'fp3-textbook-edition.html': {label:'FP3級', title:'FP3級の教材は何年版を買えばいい？受検日から判断する方法', thumb:'images/study-quest-fp-category.jpg', dialogue:false, hero:false, authorBox:false},
   'fp3-partial-pass.html':     {label:'FP3級', title:'FP3級で学科・実技の片方だけ合格したら？免除期限と次の申込み', thumb:'images/study-quest-fp-category.jpg', dialogue:false, hero:false, authorBox:false},
   'fp3-lifeplanning.html':     {label:'FP3級',       title:'ライフプランニングと資金計画', thumb:'images/article-diagrams/fp3-lifeplanning.svg'},
@@ -3318,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = 'fbc79111a56bddd2d81a146d00428e0fe98d5eb0d78309a132d95c0a968c4559';
+const SEARCH_DATA_REVISION = 'cdea03df0336a5ab9ffa76f0cf584c996f3acf74e41f6a0a854df38680ff17d4';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();

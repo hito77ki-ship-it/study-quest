@@ -88,6 +88,7 @@
 - [簿記とFPはどっちがいい？](https://study-quest.net/boki-vs-fp.html): 目的・学習負担・仕事へのつながりから、最初に選ぶ資格を比較
 
 - [FP3級の独学準備｜CBTの6分野と家計比較の自作例](https://study-quest.net/fp3.html): 学科・実技の合格基準、CBTの準備、6分野の学習と家計比較の自作例
+- [FP3級の学科と実技は同日？ 別日？](https://study-quest.net/fp3-same-day.html): 受検日前の判断表、日時変更・取消し、受検月が違う場合の結果発表
 - [FP3級の教材は何年版を買えばいい？](https://study-quest.net/fp3-textbook-edition.html): 受検日と法令基準日から、教材の対応期間・追補を確認
 - [FP3級で学科・実技の片方だけ合格したら？](https://study-quest.net/fp3-partial-pass.html): 免除期限と残り1科目の申込み、両方免除申請
 - [ライフプランニングと資金計画](https://study-quest.net/fp3-lifeplanning.html)
