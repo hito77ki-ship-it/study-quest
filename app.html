@@ -2512,192 +2512,6 @@ body[data-theme="light"] .medal-item{background:var(--panel2);border-color:var(-
 }
 
 /* ════════════════════════════════════════
-   DM（作戦会議室）チャット
-════════════════════════════════════════ */
-.dm-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);
-  z-index:1200;display:none;
-  align-items:center;justify-content:center;
-  padding:20px;
-}
-.dm-overlay.show{display:flex;}
-
-.dm-window{
-  background:var(--panel);
-  border-radius:16px;
-  width:100%;max-width:520px;
-  height:min(85vh, 700px);
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  box-shadow:0 8px 40px rgba(0,0,0,.3);
-}
-
-/* モバイルではボトムシートに戻す */
-@media (max-width:600px){
-  .dm-overlay{ align-items:flex-end; padding:0; }
-  .dm-window{
-    border-radius:20px 20px 0 0;
-    height:88vh;
-    max-height:88vh;
-    width:100%;
-    max-width:100%;
-  }
-}
-
-/* DM ヘッダー */
-.dm-header{
-  display:flex;align-items:center;gap:12px;
-  padding:14px 18px;
-  border-bottom:1px solid var(--border);
-  background:var(--panel);flex-shrink:0;
-}
-.dm-header-avatar{
-  width:38px;height:38px;border-radius:50%;
-  background:var(--accent);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px;font-weight:700;flex-shrink:0;
-}
-.dm-header-name{font-size:14px;font-weight:700;color:var(--text);}
-.dm-header-status{font-size:10px;color:var(--accent2);}
-.dm-header-close{
-  margin-left:auto;background:none;border:none;
-  color:var(--muted);font-size:20px;cursor:pointer;
-  padding:4px 8px;border-radius:8px;
-  transition:all .15s;
-}
-.dm-header-close:hover{background:var(--panel2);color:var(--text);}
-
-/* DM タブバー（相手一覧） */
-.dm-tab-bar{
-  display:flex;gap:0;border-bottom:1px solid var(--border);
-  overflow-x:auto;scrollbar-width:none;flex-shrink:0;
-  background:var(--panel2);
-}
-.dm-tab-bar::-webkit-scrollbar{display:none;}
-.dm-tab-item{
-  display:flex;align-items:center;gap:7px;
-  padding:10px 14px;cursor:pointer;
-  border-bottom:2px solid transparent;
-  font-size:12px;color:var(--muted);
-  transition:all .15s;white-space:nowrap;
-  flex-shrink:0;
-}
-.dm-tab-item:hover{color:var(--text);background:rgba(0,0,0,.03);}
-.dm-tab-item.active{color:var(--accent2);border-bottom-color:var(--accent);}
-.dm-tab-avatar{
-  width:24px;height:24px;border-radius:50%;
-  background:var(--accent);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;flex-shrink:0;
-}
-.dm-tab-unread{
-  background:#EF4444;color:#fff;border-radius:10px;
-  font-size:9px;font-weight:700;padding:1px 5px;
-  margin-left:2px;
-}
-
-/* メッセージフィード */
-.dm-feed{
-  flex:1;overflow-y:auto;padding:16px 16px 8px;
-  display:flex;flex-direction:column;gap:10px;
-}
-.dm-feed::-webkit-scrollbar{width:3px;}
-.dm-feed::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
-
-/* メッセージバブル */
-.dm-msg{
-  display:flex;gap:8px;align-items:flex-end;
-  animation:fadeIn .2s ease;
-}
-.dm-msg.mine{flex-direction:row-reverse;}
-.dm-msg-avatar{
-  width:28px;height:28px;border-radius:50%;
-  background:var(--panel2);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:13px;flex-shrink:0;
-}
-.dm-msg-bubble{
-  max-width:72%;padding:9px 13px;border-radius:14px;
-  font-size:13px;line-height:1.55;color:var(--text);
-  background:var(--panel2);border:1px solid var(--border);
-  word-break:break-word;
-}
-.dm-msg.mine .dm-msg-bubble{
-  background:var(--accent);color:#fff;border-color:transparent;
-}
-.dm-msg-time{
-  font-size:9px;color:var(--muted);
-  padding-bottom:2px;flex-shrink:0;
-}
-.dm-msg-name{
-  font-size:10px;color:var(--muted);margin-bottom:3px;
-}
-.dm-msg.mine .dm-msg-name{text-align:right;}
-
-/* システムメッセージ */
-.dm-system-msg{
-  text-align:center;font-size:10px;color:var(--muted);
-  background:var(--panel2);border-radius:20px;
-  padding:5px 14px;align-self:center;
-}
-
-/* 入力エリア */
-.dm-input-area{
-  display:flex;gap:8px;align-items:center;
-  padding:12px 14px;border-top:1px solid var(--border);
-  background:var(--panel);flex-shrink:0;
-}
-.dm-input{
-  flex:1;background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:22px;padding:9px 16px;
-  font-size:13px;color:var(--text);outline:none;
-  font-family:inherit;transition:all .2s;
-  max-height:80px;resize:none;
-  line-height:1.4;
-}
-.dm-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,198,63,.12);}
-.dm-send-btn{
-  width:38px;height:38px;border-radius:50%;
-  background:var(--accent);color:#fff;border:none;
-  font-size:16px;cursor:pointer;flex-shrink:0;
-  transition:all .2s;display:flex;align-items:center;justify-content:center;
-}
-.dm-send-btn:hover{background:var(--accent2);transform:scale(1.05);}
-.dm-send-btn:disabled{background:var(--border);cursor:not-allowed;transform:none;}
-
-/* DM ボタン（ gnav 内） */
-.dm-nav-btn{position:relative;}
-.dm-nav-badge{
-  position:absolute;top:0;right:0;
-  width:14px;height:14px;border-radius:50%;
-  background:#EF4444;border:2px solid var(--panel);
-  display:none;font-size:8px;color:#fff;
-  align-items:center;justify-content:center;
-}
-.dm-nav-badge.show{display:flex;}
-
-/* 空状態 */
-.dm-empty{
-  flex:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  color:var(--muted);text-align:center;padding:40px 20px;
-}
-.dm-empty-icon{font-size:40px;margin-bottom:12px;}
-.dm-empty-title{font-size:14px;font-weight:600;margin-bottom:6px;color:var(--text);}
-.dm-empty-sub{font-size:12px;line-height:1.6;}
-
-/* DM ロック（非相互フォロー） */
-.dm-lock{
-  flex:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:30px 20px;text-align:center;
-}
-.dm-lock-icon{font-size:36px;margin-bottom:10px;}
-.dm-lock-msg{font-size:13px;color:var(--muted);line-height:1.7;}
-.dm-lock-msg strong{color:var(--text);}
-
-/* ════════════════════════════════════════
    PC ワイドレイアウト
    - 768px 以下: 現行モバイル表示
    - 1024px 以上: サイドバー + 2カラム
@@ -4262,7 +4076,11 @@ body[data-theme="light"] .npc-arrow{border-top-color:rgba(255,255,255,.96);}
 .pd-no-exam{text-align:center;color:var(--muted);font-size:12px;padding:14px;line-height:1.8;}
 /* ════ DAILY MISSION ════ */
 .dm-card{background:var(--panel2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:10px;}
-.dm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.dm-header{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 18px;margin-bottom:10px;border-bottom:1px solid var(--border);
+  background:var(--panel);flex-shrink:0;
+}
 .dm-title{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;}
 .dm-progress-text{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent2);}
 .dm-list{display:flex;flex-direction:column;gap:6px;}
@@ -4544,7 +4362,6 @@ details summary:active{background:var(--light);}
     <div class="pc-nav-item" id="pcnav-profile" onclick="pcNavSwitch('profile')"><span class="pc-nav-icon"><i class="fa-solid fa-user"></i></span>プロフィール</div>
 
     <div class="pc-sidebar-section-label" style="margin-top:8px;">ツール</div>
-    <div class="pc-nav-item" onclick="openDmWindow()"><span class="pc-nav-icon"><i class="fa-solid fa-envelope"></i></span>作戦会議室 DM</div>
     <div class="pc-nav-item" onclick="switchTab('score');pcNavSwitch('score');openAchieveModal()"><span class="pc-nav-icon"><i class="fa-solid fa-trophy"></i></span>達成報告</div>
     <div class="pc-nav-item" onclick="openFeedback()"><span class="pc-nav-icon"><i class="fa-solid fa-comment-dots"></i></span>改善要望</div>
     <div class="pc-nav-item" onclick="openHelp('guide')"><span class="pc-nav-icon"><i class="fa-solid fa-circle-question"></i></span>ヘルプ</div>
@@ -4818,11 +4635,6 @@ details summary:active{background:var(--light);}
   <!-- ACCOUNT -->
   <div class="gnav-drawer-section" style="margin-top:8px;padding-bottom:24px;">
     <div class="gnav-drawer-section-title">ACCOUNT</div>
-    <div class="gnav-item dm-nav-btn" onclick="closeDrawer();openDmWindow()" style="position:relative;">
-      <span class="gnav-item-icon"><i class="fa-solid fa-envelope nav-icon"></i></span>
-      <div class="gnav-item-body"><div class="gnav-item-label">作戦会議室（DM）</div><div class="gnav-item-desc">相互フォロー限定メッセージ</div></div>
-      <span class="dm-nav-badge" id="dmNavBadge">0</span>
-    </div>
     <div class="gnav-item" id="gnavSyncItem" onclick="closeDrawer();syncToCloud()">
       <span class="gnav-item-icon"><i class="fa-solid fa-cloud-arrow-up nav-icon"></i></span>
       <div class="gnav-item-body"><div class="gnav-item-label">クラウド同期</div><div class="gnav-item-desc">Supabaseに保存</div></div>
@@ -17171,7 +16983,6 @@ const HELP_CONTENT = {
         { icon:'fa-solid fa-chart-bar',     name:'SCORE',      desc:'模試得点の入力・合計点推移グラフ・科目別得点率・レーダーチャート' },
         { icon:'fa-solid fa-chart-line',    name:'レポート',   desc:'Day/Week/Month/Year の学習時間グラフ・科目別円グラフ・週間目標・学習計画（試験日逆算）・合格ペース診断' },
         { icon:'fa-solid fa-users',         name:'タイムライン', desc:'一言投稿・学習宣言・同ジョブ／人気フィルター・リアクション・返信スレッド' },
-        { icon:'fa-solid fa-envelope',      name:'DM',         desc:'相互フォロー中のユーザーとダイレクトメッセージ' },
         { icon:'fa-solid fa-circle-user',   name:'プロフィール', desc:'プロフィールアイコン（画像アップロード）・表示名・公開/非公開設定・データ管理・自分の投稿' },
         { icon:'fa-solid fa-clock',         name:'バックグラウンドタイマー', desc:'タブ非表示でも計測継続・自動保存・クラッシュ復元・Web通知' },
         { icon:'fa-solid fa-lock',          name:'週間目標',   desc:'月〜日の学習目標を設定・週終了まで変更不可のロック機能' },
@@ -20402,479 +20213,6 @@ function checkClassChange(lvOld, lvNew, smins){
 }
 
 
-/* ════════════════════════════════════════
-   DM（作戦会議室）システム
-   
-   【セキュリティ設計】
-   - Supabase Row Level Security (RLS) で
-     送受信者以外はメッセージを読み書き不可
-   - ユーザー識別はUUID（メールアドレス非公開）
-   - 相互フォロー確認をサーバー側で実施
-   - クライアントでもフォロー確認を行い二重チェック
-   - 個人情報（メアド等）は一切表示しない
-   
-   【Supabase テーブル設計】
-   dm_messages: {
-     id, sender_id (UUID), receiver_id (UUID),
-     sender_name, content (暗号化推奨),
-     created_at, read_at
-   }
-   RLS Policy:
-     SELECT: auth.uid() = sender_id OR auth.uid() = receiver_id
-     INSERT: auth.uid() = sender_id
-════════════════════════════════════════ */
-
-/* ── 状態変数 ── */
-let dmCurrentPartner = null;   // { id, name } 現在のチャット相手
-let dmPartners = [];           // 会話相手一覧
-let dmMessages = {};           // { partnerId: [msg...] }
-let dmUnreadCount = {};        // { partnerId: count }
-let dmRealtimeChannel = null;  // Supabase realtime
-const DM_LOCAL_KEY = 'sq2_dm_local'; // ローカルキャッシュ
-
-/* ── DM ウィンドウを開く ── */
-async function openDmWindow(){
-  const overlay = document.getElementById('dmOverlay');
-  if(!overlay) return;
-
-  if(!currentUser){
-    showNotifToast('🔒', 'ログインが必要です', 'Googleログインすると作戦会議室が使えます');
-    return;
-  }
-
-  overlay.classList.add('show');
-  document.body.style.overflow = 'hidden';
-  await loadDmPartners();
-}
-
-function closeDmWindow(){
-  const overlay = document.getElementById('dmOverlay');
-  if(overlay) overlay.classList.remove('show');
-  document.body.style.overflow = '';
-  // Realtime 解除
-  if(dmRealtimeChannel){
-    sb.removeChannel(dmRealtimeChannel);
-    dmRealtimeChannel = null;
-  }
-}
-
-function handleDmOverlayClick(e){
-  if(e.target === document.getElementById('dmOverlay')) closeDmWindow();
-}
-
-/* ── 相互フォロー確認 ── */
-async function getMutualFollows(){
-  /*
-   * 相互フォローの確認:
-   * follows テーブルに「自分がフォローしている」かつ
-   * 「相手が自分をフォローしている」を確認する。
-   * ローカルのフォローデータも使用（Supabase未対応時のフォールバック）
-   */
-  if(!currentUser) return [];
-
-  // ローカルフォローデータから取得
-  const followData = loadFollowData();
-  let mutuals = followData.mutuals || [];
-
-  // Supabaseから取得
-  try {
-    // 自分がフォローしている相手
-    const { data: following } = await sb.from('follows')
-      .select('followed_id, followed_name')
-      .eq('follower_id', currentUser.id);
-
-    // 自分をフォローしている相手  
-    const { data: followers } = await sb.from('follows')
-      .select('follower_id, follower_name')
-      .eq('followed_id', currentUser.id);
-
-    if(following && followers){
-      const followerIds = new Set(followers.map(f => f.follower_id));
-
-      // 相互フォロー = 双方向にフォローしている
-      mutuals = following
-        .filter(f => followerIds.has(f.followed_id))
-        .map(f => ({ id: f.followed_id, name: f.followed_name || '冒険者' }));
-
-      // profiles テーブルから最新の名前・アバターを取得
-      if(mutuals.length > 0){
-        const ids = mutuals.map(m => m.id);
-        const { data: profiles } = await sb.from('profiles')
-          .select('id, display_name, avatar_url')
-          .in('id', ids);
-        if(profiles){
-          const pm = {};
-          profiles.forEach(p => pm[p.id] = p);
-          mutuals = mutuals.map(m => ({
-            ...m,
-            name: pm[m.id]?.display_name || m.name,
-            avatarUrl: pm[m.id]?.avatar_url || null,
-          }));
-        }
-      }
-    }
-  } catch(e){
-    console.warn('DM: getMutualFollows error (table may not exist):', e);
-    // テーブル未作成時: タイムライン投稿者をデモ相手として表示
-    const posts = loadLocalPosts();
-    const seen = new Set();
-    mutuals = posts
-      .filter(p => p.user_name !== char.name && !seen.has(p.user_name) && seen.add(p.user_name))
-      .slice(0, 5)
-      .map(p => ({ id: p.user_id || p.user_name, name: p.user_name, demo: true }));
-  }
-
-  return mutuals;
-}
-
-/* ── 会話相手一覧を読み込む ── */
-async function loadDmPartners(){
-  const feed = document.getElementById('dmFeed');
-  const tabBar = document.getElementById('dmTabBar');
-  const inputArea = document.getElementById('dmInputArea');
-
-  feed.innerHTML = `<div class="dm-empty">
-    <div class="dm-empty-icon" style="animation:spin .8s linear infinite;display:inline-block">⏳</div>
-    <div style="margin-top:12px;color:var(--muted);font-size:13px;">読み込み中...</div>
-  </div>`;
-
-  dmPartners = await getMutualFollows();
-
-  if(!dmPartners.length){
-    tabBar.innerHTML = '';
-    if(inputArea) inputArea.style.display = 'none';
-    feed.innerHTML = `<div class="dm-empty">
-      <div class="dm-empty-icon">🤝</div>
-      <div class="dm-empty-title">まだ相互フォローがいません</div>
-      <div class="dm-empty-sub">
-        タイムラインのユーザーをフォローして<br>
-        相手もフォローバックしてくれると<br>
-        <strong>作戦会議室（DM）</strong>が解放されます。<br><br>
-        <span style="font-size:11px;color:var(--muted);">
-          ※ 相互フォローのみメッセージ可能<br>
-          （プライバシー保護のため）
-        </span>
-      </div>
-    </div>`;
-    return;
-  }
-
-  // タブバー生成
-  tabBar.innerHTML = dmPartners.map(p => {
-    const avatarHtml = p.avatarUrl
-      ? `<div class="dm-tab-avatar" style="background:none;padding:0;overflow:hidden;"><img src="${p.avatarUrl}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>`
-      : `<div class="dm-tab-avatar" style="background:${avatarColor(p.name)}">${(p.name||'？')[0]}</div>`;
-    return `
-    <div class="dm-tab-item ${dmCurrentPartner?.id === p.id ? 'active' : ''}"
-         id="dmtab-${p.id.replace(/[^a-z0-9]/gi,'_')}"
-         onclick="selectDmPartner('${p.id}','${(p.name||'').replace(/'/g,"\\'")}','${(p.avatarUrl||'').replace(/'/g,"\\'")}')">
-      ${avatarHtml}
-      <span>${escHtml(p.name)}</span>
-      ${(dmUnreadCount[p.id]||0) > 0
-        ? `<span class="dm-tab-unread">${dmUnreadCount[p.id]}</span>`
-        : ''}
-      ${p.demo ? '<span style="font-size:8px;color:var(--muted);margin-left:2px;">デモ</span>' : ''}
-    </div>`}).join('');
-
-  // 最初の相手を選択
-  if(dmPartners.length > 0 && !dmCurrentPartner){
-    const first = dmPartners[0];
-    selectDmPartner(first.id, first.name, first.avatarUrl || '');
-  } else if(dmCurrentPartner){
-    renderDmMessages(dmCurrentPartner.id);
-  }
-}
-
-/* ── チャット相手を選択 ── */
-async function selectDmPartner(partnerId, partnerName, partnerAvatarUrl){
-  dmCurrentPartner = { id: partnerId, name: partnerName, avatarUrl: partnerAvatarUrl || '' };
-
-  // ヘッダー更新
-  const headerName = document.getElementById('dmHeaderName');
-  const headerAvatar = document.getElementById('dmHeaderAvatar');
-  const headerStatus = document.getElementById('dmHeaderStatus');
-  if(headerName) headerName.textContent = partnerName;
-  if(headerAvatar){
-    if(partnerAvatarUrl){
-      headerAvatar.innerHTML = `<img src="${partnerAvatarUrl}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
-      headerAvatar.style.background = 'none';
-      headerAvatar.style.padding = '0';
-      headerAvatar.style.overflow = 'hidden';
-    } else {
-      headerAvatar.innerHTML = (partnerName||'？')[0];
-      headerAvatar.style.background = avatarColor(partnerName);
-      headerAvatar.style.padding = '';
-      headerAvatar.style.overflow = '';
-    }
-  }
-  if(headerStatus) headerStatus.textContent = '⚔ 相互フォロー';
-
-  // タブアクティブ切り替え
-  document.querySelectorAll('.dm-tab-item').forEach(t => t.classList.remove('active'));
-  const tab = document.getElementById('dmtab-' + partnerId.replace(/[^a-z0-9]/gi,'_'));
-  if(tab) tab.classList.add('active');
-
-  // 入力エリア表示
-  const inputArea = document.getElementById('dmInputArea');
-  if(inputArea) inputArea.style.display = 'flex';
-
-  // 未読クリア
-  delete dmUnreadCount[partnerId];
-  updateDmBadge();
-
-  // メッセージ読み込み
-  await loadDmMessages(partnerId);
-
-  // Realtime 購読
-  subscribeDmRealtime(partnerId);
-
-  // 入力フォーカス
-  setTimeout(()=>document.getElementById('dmInput')?.focus(), 100);
-}
-
-/* ── メッセージ読み込み ── */
-async function loadDmMessages(partnerId){
-  // まずローカルキャッシュを表示（即時）
-  const local = loadLocalDm(partnerId);
-  if(local.length) renderDmMessages(partnerId, local);
-
-  if(!currentUser) return;
-
-  try {
-    const { data, error } = await sb.from('dm_messages')
-      .select('id, sender_id, sender_name, content, created_at, read_at')
-      .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
-      .order('created_at', { ascending: true })
-      .limit(100);
-
-    if(error) throw error;
-
-    // ローカルキャッシュに保存
-    if(data) saveLocalDm(partnerId, data);
-    renderDmMessages(partnerId, data || local);
-
-    // 未読を既読化
-    if(data){
-      const unread = data.filter(m => m.sender_id === partnerId && !m.read_at);
-      if(unread.length){
-        await sb.from('dm_messages')
-          .update({ read_at: new Date().toISOString() })
-          .in('id', unread.map(m => m.id));
-      }
-    }
-  } catch(e){
-    console.warn('DM: loadMessages error:', e);
-    // テーブル未作成時はデモメッセージを表示
-    renderDmMessages(partnerId, getDemoMessages(partnerId));
-  }
-}
-
-/* ── メッセージ描画 ── */
-function renderDmMessages(partnerId, messages){
-  const feed = document.getElementById('dmFeed');
-  if(!feed) return;
-
-  if(!messages || !messages.length){
-    feed.innerHTML = `
-      <div class="dm-system-msg" style="margin:auto 0;">
-        👋 ${dmCurrentPartner?.name || '相手'} との最初のメッセージを送りましょう
-      </div>`;
-    return;
-  }
-
-  const myId = currentUser?.id || '__guest__';
-  let lastDate = '';
-  let html = '';
-
-  messages.forEach(m => {
-    const isMe = m.sender_id === myId;
-    const timeStr = formatRelativeTime(m.created_at);
-    const dateStr = m.created_at
-      ? new Date(m.created_at).toLocaleDateString('ja-JP', {month:'numeric',day:'numeric'})
-      : '';
-
-    // 日付区切り
-    if(dateStr !== lastDate){
-      html += `<div class="dm-system-msg">${dateStr}</div>`;
-      lastDate = dateStr;
-    }
-
-    const avatarChar = (m.sender_name || '？')[0];
-    const avatarBg = avatarColor(m.sender_name);
-
-    html += `
-      <div class="dm-msg ${isMe ? 'mine' : ''}">
-        ${!isMe ? `<div class="dm-msg-avatar" style="background:${avatarBg}">${avatarChar}</div>` : ''}
-        <div>
-          <div class="dm-msg-name">${isMe ? '' : escHtml(m.sender_name||'')}</div>
-          <div class="dm-msg-bubble">${escHtml(m.content||'')}</div>
-        </div>
-        <div class="dm-msg-time">${timeStr}</div>
-        ${isMe ? `<div class="dm-msg-avatar" style="background:${avatarColor(char.name)}">${(char.name||'？')[0]}</div>` : ''}
-      </div>`;
-  });
-
-  feed.innerHTML = html;
-  // 最下部へスクロール
-  feed.scrollTop = feed.scrollHeight;
-}
-
-/* ── メッセージ送信 ── */
-async function sendDmMessage(){
-  const input = document.getElementById('dmInput');
-  const btn   = document.getElementById('dmSendBtn');
-  const content = input?.value.trim();
-
-  if(!content || !dmCurrentPartner) return;
-  if(!currentUser){
-    showNotifToast('🔒', 'ログインが必要', 'Googleログインしてください');
-    return;
-  }
-
-  // 相互フォロー確認（セキュリティチェック）
-  const mutuals = await getMutualFollows();
-  const isMutual = mutuals.some(p => p.id === dmCurrentPartner.id);
-  if(!isMutual && !mutuals.find(p => p.demo)){
-    showNotifToast('🔒', '送信不可', '相互フォローのユーザーにのみ送信できます');
-    return;
-  }
-
-  if(btn) btn.disabled = true;
-  if(input) input.value = '';
-  input.style.height = 'auto';
-
-  const msg = {
-    sender_id:    currentUser.id,
-    receiver_id:  dmCurrentPartner.id,
-    sender_name:  char.name || '冒険者',
-    /*
-     * セキュリティ注: contentはSupabase上は平文テキストで保存されます。
-     * 本格運用では end-to-end encryption の導入を推奨します。
-     * 現在は RLS により送受信者以外は読み取り不可です。
-     */
-    content:      content,
-    created_at:   new Date().toISOString(),
-    read_at:      null,
-  };
-
-  // ① ローカルに即時追加して描画
-  const local = loadLocalDm(dmCurrentPartner.id);
-  local.push({...msg, id: 'local_' + Date.now()});
-  saveLocalDm(dmCurrentPartner.id, local);
-  renderDmMessages(dmCurrentPartner.id, local);
-
-  // ② Supabase に保存（RLS: sender_id = auth.uid() のみINSERT可）
-  try {
-    const { data, error } = await sb.from('dm_messages').insert(msg).select();
-    if(error) throw error;
-
-    // ローカルキャッシュを更新
-    if(data && data[0]){
-      const updated = local.map(m => m.id === 'local_'+Date.now() ? data[0] : m);
-      saveLocalDm(dmCurrentPartner.id, updated);
-    }
-  } catch(e){
-    console.warn('DM: send error:', e);
-    showNotifToast('⚠️', '送信エラー', 'テーブルが未作成かもしれません');
-  }
-
-  if(btn) btn.disabled = false;
-}
-
-/* ── Enterキーで送信 ── */
-function handleDmKeydown(e){
-  if(e.key === 'Enter' && !e.shiftKey){
-    e.preventDefault();
-    sendDmMessage();
-  }
-}
-
-/* ── Realtime 購読（新着メッセージをリアルタイム受信） ── */
-function subscribeDmRealtime(partnerId){
-  if(!currentUser) return;
-  // 既存チャンネルを解除
-  if(dmRealtimeChannel) sb.removeChannel(dmRealtimeChannel);
-
-  dmRealtimeChannel = sb
-    .channel(`dm-${currentUser.id}`)
-    .on('postgres_changes', {
-      event: 'INSERT',
-      schema: 'public',
-      table: 'dm_messages',
-      filter: `receiver_id=eq.${currentUser.id}`,
-    }, payload => {
-      const msg = payload.new;
-      // 現在開いている相手からのメッセージなら即表示
-      if(msg.sender_id === dmCurrentPartner?.id){
-        const local = loadLocalDm(dmCurrentPartner.id);
-        local.push(msg);
-        saveLocalDm(dmCurrentPartner.id, local);
-        renderDmMessages(dmCurrentPartner.id, local);
-        // 既読化
-        sb.from('dm_messages').update({read_at:new Date().toISOString()}).eq('id',msg.id).then(()=>{});
-      } else {
-        // 別相手からの新着 → バッジ表示
-        dmUnreadCount[msg.sender_id] = (dmUnreadCount[msg.sender_id]||0) + 1;
-        updateDmBadge();
-        showNotifToast('✉️', `${msg.sender_name}からメッセージ`, msg.content.slice(0,30)+'...');
-      }
-    })
-    .subscribe();
-}
-
-/* ── バッジ更新 ── */
-function updateDmBadge(){
-  const total = Object.values(dmUnreadCount).reduce((a,v)=>a+v, 0);
-  const badge = document.getElementById('dmNavBadge');
-  if(!badge) return;
-  if(total > 0){
-    badge.textContent = total > 9 ? '9+' : total;
-    badge.classList.add('show');
-  } else {
-    badge.classList.remove('show');
-  }
-}
-
-/* ── ローカルDMキャッシュ ── */
-function loadLocalDm(partnerId){
-  try {
-    const all = JSON.parse(localStorage.getItem(DM_LOCAL_KEY) || '{}');
-    return all[partnerId] || [];
-  } catch { return []; }
-}
-function saveLocalDm(partnerId, msgs){
-  try {
-    const all = JSON.parse(localStorage.getItem(DM_LOCAL_KEY) || '{}');
-    // 最新100件のみ保持
-    all[partnerId] = msgs.slice(-100);
-    localStorage.setItem(DM_LOCAL_KEY, JSON.stringify(all));
-  } catch {}
-}
-
-/* ── デモメッセージ（テーブル未作成時） ── */
-function getDemoMessages(partnerId){
-  return [
-    {
-      id: 'demo1', sender_id: partnerId,
-      sender_name: dmCurrentPartner?.name || '相手',
-      content: 'こんにちは！一緒に頑張りましょう⚔',
-      created_at: new Date(Date.now()-3600000).toISOString(), read_at: null
-    },
-    {
-      id: 'demo2', sender_id: partnerId,
-      sender_name: dmCurrentPartner?.name || '相手',
-      content: '今日の学習時間はどのくらいでしたか？',
-      created_at: new Date(Date.now()-1800000).toISOString(), read_at: null
-    },
-    {
-      id: 'demo3', sender_id: currentUser?.id || '__me__',
-      sender_name: char.name || '自分',
-      content: '今日は2時間やりました！財務会計が山場です💪',
-      created_at: new Date(Date.now()-900000).toISOString(), read_at: null
-    },
-  ];
-}
-
 /* ── フォロー機能（タイムライン投稿から） ── */
 function followUserFromPost(userId, userName){
   if(!userId || userId === (currentUser?.id || char.name)){
@@ -20889,7 +20227,7 @@ function followUserFromPost(userId, userName){
     showNotifToast('👋', `${userName}のフォローを解除`, '');
   } else {
     data.following.push({ id: userId, name: userName });
-    showNotifToast('✅', `${userName}をフォローしました`, '相手がフォローバックするとDM可能になります');
+    showNotifToast('✅', `${userName}をフォローしました`, '');
   }
   saveFollowData(data);
   // プロフィールタブ更新
@@ -20976,7 +20314,7 @@ async function openUserCard(userId, userName, level, avatarUrl, jobIdsStr){
   const isOwn = currentUser && currentUser.id === userId;
 
   // ── Supabaseからまとめて取得 ──
-  let isFollowing = false, isMutual = false, isPublic = true;
+  let isFollowing = false, isPublic = true;
   let profile = { display_name: userName, avatar_url: avatarUrl, level, total_study_mins: 0, streak: 0, char_title: '', job_ids: jobIdsStr ? jobIdsStr.split(',').filter(Boolean) : [] };
   let recentPosts = [];
 
@@ -20986,12 +20324,9 @@ async function openUserCard(userId, userName, level, avatarUrl, jobIdsStr){
   if(currentUser){
     try {
       // フォロー状態
-      const [{ data: followRow }, { data: followBackRow }] = await Promise.all([
-        sb.from('follows').select('id').eq('follower_id', currentUser.id).eq('followed_id', userId).maybeSingle(),
-        sb.from('follows').select('id').eq('follower_id', userId).eq('followed_id', currentUser.id).maybeSingle(),
-      ]);
+      const { data: followRow } = await sb.from('follows').select('id')
+        .eq('follower_id', currentUser.id).eq('followed_id', userId).maybeSingle();
       isFollowing = !!followRow;
-      isMutual = !!followRow && !!followBackRow;
     } catch(e){}
 
     try {
@@ -21050,14 +20385,6 @@ async function openUserCard(userId, userName, level, avatarUrl, jobIdsStr){
     </button>`
     : `<div style="font-size:11px;color:var(--muted);">ログインするとフォローできます</div>`;
 
-  // DMボタン（相互フォロー時のみ）
-  const dmBtnHtml = isMutual ? `
-    <button onclick="closeUserCard();openDmWindow();setTimeout(()=>selectDmPartner('${userId}','${dispName.replace(/'/g,'')}','${dispAvatar||''}'),600)"
-      style="padding:9px 20px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;
-             background:transparent;border:2px solid var(--border);color:var(--muted);">
-      ✉ DM
-    </button>` : '';
-
   // 最近の投稿
   const postsHtml = recentPosts.length ? recentPosts.map(p => {
     const ago = formatRelativeTime(p.created_at);
@@ -21098,7 +20425,6 @@ async function openUserCard(userId, userName, level, avatarUrl, jobIdsStr){
     <!-- アクションボタン -->
     <div style="display:flex;gap:10px;margin-bottom:20px;">
       ${followBtnHtml}
-      ${dmBtnHtml}
     </div>
 
     ${canSeeDetail ? `
@@ -22574,6 +21900,13 @@ const NEWS_READ_KEY = 'sq2_news_read';
 // ── アップデートログ（新しい順） ──
 const NEWS_ITEMS = [
   {
+    id: 'v20261218_retire_dm',
+    date: '2026-12-18',
+    type: 'improve',
+    title: '作戦会議室（DM）の提供を終了しました',
+    desc: '相互フォローした利用者同士の個別メッセージ機能を終了しました。'
+  },
+  {
     id: 'v20261210_auth_tabs_news',
     date: '2026-12-10',
     type: 'fix',
@@ -23542,53 +22875,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 </script>
-<!-- ════ DM（作戦会議室）ウィンドウ ════ -->
-<div class="dm-overlay" id="dmOverlay" onclick="handleDmOverlayClick(event)">
-  <div class="dm-window" id="dmWindow">
-
-    <!-- ヘッダー -->
-    <div class="dm-header">
-      <div class="dm-header-avatar" id="dmHeaderAvatar">✉</div>
-      <div>
-        <div class="dm-header-name" id="dmHeaderName">作戦会議室</div>
-        <div class="dm-header-status" id="dmHeaderStatus">⚔ 相互フォロー限定</div>
-      </div>
-      <button class="dm-header-close" onclick="closeDmWindow()">✕</button>
-    </div>
-
-    <!-- タブバー（会話相手一覧） -->
-    <div class="dm-tab-bar" id="dmTabBar">
-      <!-- JS で動的生成 -->
-    </div>
-
-    <!-- メッセージフィード -->
-    <div class="dm-feed" id="dmFeed">
-      <div class="dm-empty">
-        <div class="dm-empty-icon">✉️</div>
-        <div class="dm-empty-title">作戦会議室</div>
-        <div class="dm-empty-sub">
-          相互フォローしているユーザーと<br>
-          メッセージをやりとりできます。<br><br>
-          <span style="font-size:11px;color:var(--accent2);">
-            ※ メッセージはSupabase RLSで保護されており、<br>
-            送受信者以外は読み取れません。
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 入力エリア -->
-    <div class="dm-input-area" id="dmInputArea" style="display:none;">
-      <textarea class="dm-input" id="dmInput" placeholder="メッセージを入力..."
-        rows="1" maxlength="500"
-        onkeydown="handleDmKeydown(event)"
-        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px'"></textarea>
-      <button class="dm-send-btn" id="dmSendBtn" onclick="sendDmMessage()">➤</button>
-    </div>
-
-  </div>
-</div>
-
 <!-- バックグラウンドタイマーバッジ -->
 <div class="bg-timer-badge" id="bgTimerBadge" onclick="switchTab('quest');document.getElementById('tab-quest').click()">
   ⏱ <span id="bgTimerBadgeText">00:00:00</span>
