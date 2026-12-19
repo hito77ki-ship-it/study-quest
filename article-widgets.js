@@ -23,7 +23,7 @@ const ARTICLES = {
   'boki2-bumonbetsu.html': {label:"簿記2級", title:"部門別原価計算｜直接配賦と相互配賦の分母・負担額を自作例で比較", thumb:"images/boki2-bumonbetsu-map.svg?v=20261102", dialogue:false},
   'boki2-seizo-genka-hokokusho.html': {label:"簿記2級", title:"簿記2級の製造原価報告書｜仕掛品・差異・売上原価を一続きで検算", thumb:"images/boki2-seizo-genka-hokokusho-map.svg?v=20261102", dialogue:false},
   'boki2-net-test.html': {label:"簿記2級", title:"簿記2級ネット試験の受験前チェック｜申込経路・休止期間・入力例", thumb:"images/boki2-net-test-map.svg?v=20261102", dialogue:false},
-  'boki2-next-exam.html': {label:"簿記2級", title:"簿記2級の試験日程｜2026年度の休止期間と12週間の計画例", thumb:"images/boki2-start-roadmap.svg?v=20261102", dialogue:false},
+  'boki2-next-exam.html': {label:"簿記2級", title:"簿記2級の試験日程｜第175〜178回とネット試験の休止期間", thumb:"images/boki2-start-roadmap.svg?v=20261102", dialogue:false},
   'boki2-cbt-vs-paper.html': {label:"簿記2級", title:"簿記2級のネット試験と統一試験｜日程・入力・下書きで選ぶ判断例", thumb:"images/boki2-format-checked.svg?v=20261103", dialogue:false},
   'boki2-kogyo-enshu.html': {label:"簿記2級", title:"工業簿記の演習ロードマップ｜論点カードと換算量の自作診断例", thumb:"images/boki2-kogyo-enshu-map.svg?v=20261102", dialogue:false},
   'boki2-shogyo-enshu.html': {label:"簿記2級", title:"簿記2級の商業簿記演習｜失点を記録して復習を選ぶ自作ケース", thumb:"images/boki2-commercial-review.svg?v=20261103", dialogue:false},
@@ -543,10 +543,10 @@ const ARTICLE_DIALOGUES = {
     ['note', '若葉', '1枚を4分割して、問題番号ごとにエリアを決めておくのが一番です。本番前の模試で練習しておくと焦らなくなります。']
   ],
   'boki2-next-exam.html': [
-    ['question', '受験生', 'ネット試験って、統一試験より難しかったりしますか？'],
-    ['note', '若葉', '試験範囲も合格基準（70点）も同じです。問題がランダム出題なのでヤマを張りにくいですが、それはお互い様なので気にしなくていいです。'],
-    ['question', '受験生', '3ヶ月で本当に間に合いますか？'],
-    ['note', '若葉', '1日2〜3時間確保できれば十分狙えます。ネット試験は「準備できたら受ける」ができるので、3ヶ月があくまで目安。仕上がったタイミングで即申し込みが最速ルートです。']
+    ['question', '受験生', '統一試験の日にネット試験でも受けられますか？'],
+    ['note', '若葉', '第176回の2027年6月13日はネット試験の休止期間に入ります。方式ごとに日程を見てみましょう。'],
+    ['question', '受験生', '12週間のうち1週間は勉強できそうにありません。'],
+    ['note', '若葉', '使える11週で予定を組みましょう。週405分を確保する例なら、合計74時間15分です。']
   ],
   'boki2.html': [
     ['question', '受験生', '簿記2級って、3級の延長だと思って始めても大丈夫ですか？'],
@@ -3319,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '13c660bcf20be1b2684c09b7d6cffde02cc34abfe4900b3a9b720947849546a0';
+const SEARCH_DATA_REVISION = '8fd0cbd7431aa48d6112fcf6d3aaaf9c91868b72a0a95ed0a569904d1714ce2b';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
