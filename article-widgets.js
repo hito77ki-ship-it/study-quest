@@ -39,8 +39,8 @@ const ARTICLES = {
   'boki2-3kyu-fukushu.html': {label:"簿記2級", title:"簿記2級で3級を忘れていたら｜7分野の復習マップと自作チェック", thumb:"images/study-quest-boki-category.webp", dialogue:false, thumbnail:'images/article-thumbnails/boki2-3kyu-fukushu.jpg'},
   'boki3-tobashi-2kyu.html': {label:"簿記3級", title:"簿記3級を受けずに2級へ進む？受験資格と基礎の確認を分ける", thumb:"images/study-quest-boki-category.webp", dialogue:false},
   'boki1.html':          {label:'簿記1級',          title:'日商簿記1級の独学合格ガイド', thumb:'images/boki1-balance-map.svg'},
-  'boki1-next-exam.html':{label:'簿記1級', title:"日商簿記1級の試験日程と学習ロードマップ｜申込・年度・演習の確認", thumb:'images/boki1-start-roadmap.svg?v=20261102', dialogue:false},
-  'boki1-11month-strategy.html':{label:"簿記1級", title:"簿記1級の11月試験に間に合う？申込状況と演習から決める学習計画", thumb:'images/boki1-11month-strategy.svg?v=20261102', dialogue:false},
+  'boki1-next-exam.html':{label:'簿記1級', title:"日商簿記1級の試験日程と学習ロードマップ｜申込・年度・演習の確認", thumb:'images/boki1-start-roadmap.svg?v=20261220', dialogue:false},
+  'boki1-11month-strategy.html':{label:"簿記1級", title:"簿記1級の11月試験に間に合う？申込状況と演習から決める学習計画", thumb:'images/boki1-11month-strategy.svg?v=20261220', dialogue:false},
   'boki1-yobikou.html':  {label:"簿記1級", title:"簿記1級は予備校か独学か｜2027年向け講座の条件と予算の比べ方", thumb:"images/boki1-route-map.svg?v=20261102", dialogue:false},
   'boki1-akirameta-tatenaoshi.html': {label:"簿記1級", title:"簿記1級に落ちた後の立て直し｜得点と演習記録から作る再開シート", dialogue:false},
   'boki1-kigyoketsugo-vs-renketsu.html': {label:'簿記1級', title:"企業結合会計と連結会計の違い｜個別・連結を書き分ける自作例", thumb:'images/boki1-kigyoketsugo-vs-renketsu-map.svg?v=20261102', dialogue:false},
@@ -3319,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '8fd0cbd7431aa48d6112fcf6d3aaaf9c91868b72a0a95ed0a569904d1714ce2b';
+const SEARCH_DATA_REVISION = 'ca7178184643014cf115cf7a427b09c8f2473cbf253e37670dbf17350a052d20';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();

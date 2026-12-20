@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title-boki1-next-exam desc-boki1-next-exam" data-art="roadmap">
-  <title id="title-boki1-next-exam">日商簿記1級・次の試験日程と最速ロードマップのメッセージ型サムネイル</title>
-  <desc id="desc-boki1-next-exam">簿記1級。簿記1級 試験日までの計画。合格までの道筋をつかむ</desc>
+  <title id="title-boki1-next-exam">簿記1級の試験日と学習計画</title>
+  <desc id="desc-boki1-next-exam">試験日までの計画。6月と11月の受験準備</desc>
   <defs>
     <linearGradient id="headlineVeil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#061127" stop-opacity=".96"/><stop offset=".76" stop-color="#061127" stop-opacity=".82"/><stop offset="1" stop-color="#061127" stop-opacity="0"/></linearGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".5"/></filter>
@@ -15,5 +15,5 @@
   <rect x="27" y="137" width="92" height="28" rx="7" fill="#C6FF3D" filter="url(#shadow)"/>
   <text x="41" y="156" class="tag">簿記1級</text>
   <rect x="135" y="137" width="182" height="28" rx="7" fill="#061127" fill-opacity=".9" stroke="#C6FF3D" stroke-opacity=".75"/>
-  <text x="149" y="156" class="kicker">合格までの道筋をつかむ</text>
+  <text x="149" y="156" class="kicker">6月と11月の受験準備</text>
 </svg>
