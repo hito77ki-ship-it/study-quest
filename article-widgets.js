@@ -138,7 +138,7 @@ const ARTICLES = {
   'takken-vs-gyosei.html':     {label:"資格比較", title:"宅建と行政書士の比較｜試験合格・登録・事業免許を分ける自作例", thumb:"images/article-diagrams/takken-vs-gyosei.svg?v=20261103", dialogue:false, hero:false},
   'itp-vs-fe.html':            {label:'資格比較',    title:'ITパスポート vs 基本情報 どっちを先に取るべき？', thumb:'images/itp-vs-fe-map.svg'},
   'sharoshi-vs-gyosei.html':   {label:"資格比較", title:"社労士と行政書士の選び方｜受験資格・業務の境界と自作判断例", thumb:"images/article-diagrams/sharoshi-vs-gyosei.svg?v=20261103", dialogue:false, hero:false},
-  'fe-vs-ap.html':             {label:'資格比較',    title:'基本情報 vs 応用情報 どっちを先に取るべき？', thumb:'images/fe-ap-synergy-map.svg'},
+  'fe-vs-ap.html':             {label:'資格比較',    title:'基本情報 vs 応用情報 どっちを先に取るべき？', thumb:'images/fe-ap-synergy-map.svg?v=20261221'},
   'zeirishi-vs-cpa.html':      {label:"資格比較", title:"税理士と公認会計士の比較｜科目・免除・登録の条件を自作例で確認", thumb:"images/article-diagrams/zeirishi-vs-cpa.svg?v=20261103", dialogue:false, hero:false},
   'sharoshi-vs-shindanshi.html':{label:"資格比較", title:"社労士と中小企業診断士の選び方｜相談の切り分けと得点の自作例", thumb:"images/article-diagrams/sharoshi-vs-shindanshi.svg?v=20261103", dialogue:false, hero:false},
   'toeic-vs-eiken.html':       {label:"英語資格の比較", title:"TOEICと英検の選び方｜技能・方式・提出条件を比較する", thumb:"images/article-diagrams/toeic-vs-eiken.svg?v=20261103", dialogue:false, hero:false},
@@ -3319,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '6c14d42e83628a651172a96c3b25af8b683493faed0b28351d30751be9d8a224';
+const SEARCH_DATA_REVISION = '2c53a6f7b94ae3c04b5c89aee32b65fd5112c94433c04c8ee7c834301dd69515';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -5441,11 +5441,11 @@ Object.assign(ORIGINALITY_NOTES, {
   },
   'fe-vs-ap.html': {
     title: 'FEとAPは、資格の格ではなく仕事との接続で選ぶ',
-    lead: '基本情報と応用情報の比較で、上位資格を一律にすすめないのがこの記事の立場です。現在の実務経験、午後問題の読み書き、次に目指す仕事を3つに分けてから、受験順を決めます。',
+    lead: '基本情報と応用情報の比較で、上位資格を一律にすすめないのがこの記事の立場です。受験できる日、科目Bの解き方、応募先の条件を見比べてから、受験順を決めます。',
     points: [
       'まず求人票や業務内容から、開発・運用・企画のどこへ進みたいかを書き出す。',
       'FEはアルゴリズム、APは記述式の説明というように、苦手の種類を問題演習で確かめる。',
-      '「上位だから受ける」を理由にせず、3か月後に学習成果を確認できる試験から始める。'
+      '試験の休止期間と科目ごとの実施日を手帳に書き込む。'
     ]
   },
   'eiken.html': {
