@@ -22,7 +22,7 @@ const ARTICLES = {
   'boki2-seizo-kansetsuhi.html': {label:"簿記2級", title:"簿記2級の製造間接費｜予定配賦と差異の符号を2例で検算", thumb:"images/boki2-overhead-checked.svg?v=20261103", dialogue:false},
   'boki2-bumonbetsu.html': {label:"簿記2級", title:"部門別原価計算｜直接配賦と相互配賦の分母・負担額を自作例で比較", thumb:"images/boki2-bumonbetsu-map.svg?v=20261102", dialogue:false},
   'boki2-seizo-genka-hokokusho.html': {label:"簿記2級", title:"簿記2級の製造原価報告書｜仕掛品・差異・売上原価を一続きで検算", thumb:"images/boki2-seizo-genka-hokokusho-map.svg?v=20261102", dialogue:false},
-  'boki2-net-test.html': {label:"簿記2級", title:"簿記2級ネット試験の受験前チェック｜申込経路・休止期間・入力例", thumb:"images/boki2-net-test-map.svg?v=20261102", dialogue:false},
+  'boki2-net-test.html': {label:"簿記2級", title:"簿記2級ネット試験の受験前チェック｜申込経路・休止期間・入力例", thumb:"images/boki2-net-test-map.svg?v=20261221", dialogue:false},
   'boki2-next-exam.html': {label:"簿記2級", title:"簿記2級の試験日程｜第175〜178回とネット試験の休止期間", thumb:"images/boki2-start-roadmap.svg?v=20261102", dialogue:false},
   'boki2-cbt-vs-paper.html': {label:"簿記2級", title:"簿記2級のネット試験と統一試験｜日程・入力・下書きで選ぶ判断例", thumb:"images/boki2-format-checked.svg?v=20261103", dialogue:false},
   'boki2-kogyo-enshu.html': {label:"簿記2級", title:"工業簿記の演習ロードマップ｜論点カードと換算量の自作診断例", thumb:"images/boki2-kogyo-enshu-map.svg?v=20261102", dialogue:false},
@@ -3319,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = 'ca7178184643014cf115cf7a427b09c8f2473cbf253e37670dbf17350a052d20';
+const SEARCH_DATA_REVISION = '6c14d42e83628a651172a96c3b25af8b683493faed0b28351d30751be9d8a224';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();

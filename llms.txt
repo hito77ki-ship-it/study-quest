@@ -2,7 +2,7 @@
 
 > 日本の資格試験に向けた学習ガイドと、勉強時間や次に取り組む課題を記録する無料Webアプリ。
 
-最終更新: 2026-12-16
+最終更新: 2026-12-21
 
 運営者は若葉。日商簿記、FP、英検、TOEIC、司法書士などの独学者向けに、試験の条件、学習の進め方、自作の判断表や例題を公開している。記事ごとの署名を参照。試験団体などの一次資料に基づく制度情報、編集部の自作例、掲載者の学習経験を区別している。
 
@@ -59,7 +59,7 @@
 - [工業簿記の演習ロードマップ](https://study-quest.net/boki2-kogyo-enshu.html): 材料費からCVP分析までの演習順序
 - [製造間接費・予定配賦・配賦差異](https://study-quest.net/boki2-seizo-kansetsuhi.html): 工業簿記の頻出論点
 - [ネット試験（CBT）vs 統一試験（紙）徹底比較](https://study-quest.net/boki2-cbt-vs-paper.html): どちらの方式で受験すべきかの判断材料
-- [簿記2級ネット試験の受験前チェック｜申込経路・休止期間・入力例](https://study-quest.net/boki2-net-test.html): 受験前に申込経路、施行休止期間、入力方法を確認する
+- [簿記2級ネット試験の受験前チェック｜申込経路・休止期間・入力例](https://study-quest.net/boki2-net-test.html): 申込日時で変わる手数料、年度別の施行休止期間、入力方法を確認する
 - [Mac・iPadで簿記を勉強している人へ](https://study-quest.net/boki-net-test-mac-ipad.html): 自宅学習の端末環境とネット試験本番の操作環境との差を埋める準備
 - [簿記2級を始めたら3級を忘れていた人へ](https://study-quest.net/boki2-3kyu-fukushu.html): 全範囲をやり直さず、2級で戻るべき3級論点を依存関係から選ぶ
 - [簿記2級の試験日程｜第175〜178回とネット試験の休止期間](https://study-quest.net/boki2-next-exam.html): 年度別の日程と施行休止を確認し、試験日から学習計画を立てる
@@ -79,7 +79,7 @@
 - [電卓の打ち間違い・桁ミスをなくす「ミス記録ノート」の作り方](https://study-quest.net/boki-careless-miss.html): ケアレスミスを根性論ではなく記録で減らす方法
 - [簿記2級で仕訳から総合問題へ進む練習｜売掛金の残高を自作例で検算](https://study-quest.net/boki2-oyoryoku-kabe.html): 総合問題で売掛金残高を求め、仕訳から集計までを検算する
 - [簿記2級の模試と本番の点差｜比較条件と失点を分ける記録シート](https://study-quest.net/boki2-moshi-honban.html): 模試と本番の条件を揃え、失点した工程を記録する
-- [簿記2級に落ちた…次どうする？](https://study-quest.net/boki2-ochita.html): 不合格後の原因分析と再挑戦の設計
+- [簿記2級に落ちた…再受験まで何日？予約ルールと立て直し4ステップ](https://study-quest.net/boki2-ochita.html): ネット試験の再予約日・受験日と費用の例、不合格後の原因分析
 - [簿記3級に落ちた後の立て直し](https://study-quest.net/boki3-ochita.html): 不合格直後に原因を分け、2級へ進むか再受験するかを判断する材料
 - [簿記3級の次に取る資格は？FP3級 vs 簿記2級](https://study-quest.net/boki3-next.html)
 
