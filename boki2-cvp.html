@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8524998392329204" crossorigin="anonymous"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "CVP分析｜損益分岐点・目標利益・安全余裕率を条件付き例題で確認", "image": "https://study-quest.net/screenshots/ogp_logo.png", "description": "250個の販売計画で目標利益に届くかを、1個の貢献利益と目標との差額から判断。損益分岐点を示す図と4つの自作例で、赤字時の安全余裕率や貢献利益が0円の場合も確かめます。", "url": "https://study-quest.net/boki2-cvp.html", "datePublished": "2026-05-09", "dateModified": "2026-11-19", "author": {"@type": "Person", "name": "若葉"}, "publisher": {"@type": "Organization", "name": "スタディクエスト", "url": "https://study-quest.net/", "logo": {"@type": "ImageObject", "url": "https://study-quest.net/icons/icon.svg"}}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "CVP分析｜損益分岐点・目標利益・安全余裕率を条件付き例題で確認", "image": "https://study-quest.net/screenshots/ogp_logo.png", "description": "250個の販売計画で目標利益に届くかを、1個の貢献利益と目標との差額から判断。損益分岐点を示す図と4つの自作例で、赤字時の安全余裕率や貢献利益が0円の場合も確かめます。", "url": "https://study-quest.net/boki2-cvp.html", "datePublished": "2026-05-09", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "若葉"}, "publisher": {"@type": "Organization", "name": "スタディクエスト", "url": "https://study-quest.net/", "logo": {"@type": "ImageObject", "url": "https://study-quest.net/icons/icon.svg"}}}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}:root{--green:#8CC63F;--green2:#6AAF2B;--text:#1A202C;--muted:#718096;--border:#E2E8F0;--light:#F7FAFC}
@@ -60,14 +60,29 @@ details summary:active{background:var(--light);}
 .sq-facts-table table{width:100%;border-collapse:collapse;font-size:13px}.sq-facts-table th{text-align:left;padding:10px;background:var(--sq-accent,#8CC63F);color:var(--sq-cta-text-strong,#10200A)}.sq-facts-table td{padding:10px;border-bottom:1px solid var(--sq-border,#CBD5E1);vertical-align:top;color:var(--sq-text,#1A202C)}.sq-facts-table tr:nth-child(even) td{background:var(--sq-surface-soft,#F7FAFC)}.sq-facts-contents a{scroll-margin-top:100px}.container h2[id]{scroll-margin-top:100px}
 
 .container .sq-facts-table table{width:100%;min-width:0;table-layout:fixed}.container .sq-facts-table .sq-table-scroll{margin:0;overflow-x:visible}
-#cvp-rounding-check{scroll-margin-top:90px}
+#cvp-rounding-check,#cvp-calculator{scroll-margin-top:116px}
+#cvp-calculator{border-top:1px solid var(--sq-border,#CBD5E1);margin-top:16px;padding-top:16px}
+#cvp-calculator h4{margin-bottom:8px}
+#cvp-calculator .cvp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#cvp-calculator label{font-size:14px;font-weight:700}
+#cvp-calculator input,#cvp-calculator button{border:1px solid var(--sq-muted,#64748B);border-radius:8px;color:inherit;background:var(--sq-surface,#fff);min-height:44px;padding:8px 12px;font:inherit;line-height:1.5;scroll-margin-top:116px}
+#cvp-calculator input{display:block;margin-top:4px;width:100%;font-size:16px;font-weight:400}
+#cvp-calculator .cvp-actions{display:flex;gap:10px;flex-wrap:wrap}
+#cvp-calculator button{font-size:14px;font-weight:700;cursor:pointer}
+#cvp-calculator button[type=submit]{background:var(--sq-accent,#8CC63F);color:var(--sq-cta-text-strong,#10200A);border-color:transparent}
+#cvp-calculator :is(input,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#cvp-calculator button:active{box-shadow:inset 0 0 0 2px currentColor}
+#cvp-error:empty,#cvp-result:empty{margin:0}
+#cvp-error:not(:empty){margin:12px 0 0;font-weight:700}
+#cvp-result:not(:empty){display:block;margin-top:14px;padding:12px;white-space:pre-line;background:var(--sq-surface-soft,#F7FAFC);border-left:4px solid var(--sq-accent,#8CC63F);font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#cvp-calculator .cvp-fields{grid-template-columns:1fr}}
 #cvp-rounding-check h3{color:var(--sq-text,#1A202C)}
 .cvp-plan-link{color:var(--sq-text,#1A202C);text-decoration:underline;text-underline-offset:.18em}
 </style>
 </head>
 <body>
 <nav><div class="nav-inner"><a class="nav-logo" href="index.html">⚔ スタディクエスト</a><a class="nav-cta" href="app.html">無料で始める</a></div></nav>
-<main class="container"><div class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="boki2.html">簿記2級</a></div><p class="meta">簿記2級 | 公開：2026年5月9日 | 更新日：2026年11月19日</p><h1>CVP分析｜損益分岐点・目標利益・安全余裕率を条件付き例題で確認</h1><p class="meta">著者：若葉／スタディクエスト編集部</p><p>CVP分析は、原価・営業量・利益の関係から、損益分岐点や目標利益に必要な売上を求めます。既存記事の基本計算は検算して残し、<strong>計算が成り立つ条件、整数個での端数処理、安全余裕率がマイナスのケース</strong>を補いました。旧図解でずれていた損益分岐点の印も、売上線と総費用線の交点へ直しました。</p>
+<main class="container"><div class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="boki2.html">簿記2級</a></div><p class="meta">簿記2級 | 公開：2026年5月9日 | 更新日：2026年12月22日</p><h1>CVP分析｜損益分岐点・目標利益・安全余裕率を条件付き例題で確認</h1><p class="meta">著者：若葉／スタディクエスト編集部</p><p>CVP分析は、原価・営業量・利益の関係から、損益分岐点や目標利益に必要な売上を求めます。既存記事の基本計算は検算して残し、<strong>計算が成り立つ条件、整数個での端数処理、安全余裕率がマイナスのケース</strong>を補いました。旧図解でずれていた損益分岐点の印も、売上線と総費用線の交点へ直しました。</p>
 <p><a class="cvp-plan-link" href="#cvp-rounding-check">250個の販売計画を検算する</a></p>
 <div class="sq-facts-note"><strong>自作例で固定する条件</strong><p>製品は1種類、販売単価・単位変動費は一定、固定費は分析する範囲で一定とします。税金・在庫による固定費調整・能力制約等は扱いません。ここでの利益は営業利益です。費用構造が変われば、同じ式の数値を使い続けることはできません。</p></div>
 <h2>利益の式から、求めたい売上を逆算する</h2>
@@ -92,6 +107,27 @@ details summary:active{background:var(--light);}
 <p><strong>最低251個を販売します。</strong> （120,000＋80,300）÷800＝250.375個。四捨五入すると250個になり、先ほどの300円不足が残ります。もう1個売ると利益が800円増えて80,800円となり、目標を500円上回ります。</p>
 <p>売上高からも検算できます。251個の売上は502,000円、変動費は301,200円。502,000−301,200−120,000＝80,800円です。</p>
 </details>
+<div id="cvp-calculator">
+  <h4 id="cvp-calculator-title">目標利益と販売数を変えて検算する</h4>
+  <p>まずは例題2の目標80,300円、販売計画250個のまま検算しましょう。次に、目標だけを80,000円、80,001円の順に変えてみてください。必要な販売数はどう変わりますか。1個の貢献利益は800円、固定費は120,000円で共通です。</p>
+  <form id="cvp-form" hidden novalidate aria-labelledby="cvp-calculator-title" autocomplete="off">
+    <div class="cvp-fields">
+      <label for="cvp-target">目標営業利益（円）
+        <input id="cvp-target" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="80300" required aria-describedby="cvp-error">
+      </label>
+      <label for="cvp-quantity">販売計画（個）
+        <input id="cvp-quantity" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="250" required aria-describedby="cvp-error">
+      </label>
+    </div>
+    <div class="cvp-actions">
+      <button type="submit">検算する</button>
+      <button type="reset">例題に戻す</button>
+    </div>
+    <p id="cvp-error" role="alert"></p>
+    <output id="cvp-result" for="cvp-target cvp-quantity" aria-live="polite" aria-atomic="true"></output>
+  </form>
+  <noscript><p>営業利益は800円×販売数−120,000円です。上の解答と同じ手順で、250個と251個の利益を目標と比べてみましょう。</p></noscript>
+</div>
 </section>
 <h2>安全余裕率の分母と、マイナスの意味</h2>
 <p>既存の別例は、実際売上高1,500,000円・変動費900,000円・固定費450,000円です。貢献利益600,000円、貢献利益率40％、営業利益150,000円、損益分岐点売上高1,125,000円となります。</p>
@@ -106,5 +142,57 @@ details summary:active{background:var(--light);}
 <footer><div><a href="index.html">ホーム</a><a href="shikaku-list.html">資格一覧</a><a href="boki2.html">簿記2級</a><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></div><p>&copy; 2026 スタディクエスト</p></footer>
 <script src="article-widgets.js?v=20261102-boki-fourth-five"></script>
 <script src="article-recommendations.js?v=20260813-diagram-thumb-v2"></script>
+<script>
+(() => {
+  const form = document.getElementById('cvp-form');
+  const target = document.getElementById('cvp-target');
+  const quantity = document.getElementById('cvp-quantity');
+  const result = document.getElementById('cvp-result');
+  const error = document.getElementById('cvp-error');
+  const format = new Intl.NumberFormat('ja-JP').format;
+  const contribution = 800;
+  const fixedCost = 120000;
+  const profit = count => contribution * count - fixedCost;
+
+  function clearFeedback() {
+    result.textContent = '';
+    error.textContent = '';
+    target.removeAttribute('aria-invalid');
+    quantity.removeAttribute('aria-invalid');
+  }
+
+  form.addEventListener('input', clearFeedback);
+  form.addEventListener('reset', clearFeedback);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    clearFeedback();
+    for (const field of [target, quantity]) {
+      if (!field.validity.valid || !/^[0-9]+$/.test(field.value)) {
+        field.setAttribute('aria-invalid', 'true');
+        error.textContent = field === target
+          ? '目標営業利益は0〜1億円の整数を半角数字で入力してください。'
+          : '販売計画は0〜100万個の整数を半角数字で入力してください。';
+        field.focus();
+        return;
+      }
+    }
+
+    const goal = target.valueAsNumber;
+    const count = quantity.valueAsNumber;
+    const planned = profit(count);
+    const gap = planned - goal;
+    const minimum = Math.ceil((goal + fixedCost) / contribution);
+    let verdict = '目標と一致します。';
+    if (gap < 0) verdict = `目標まで${format(-gap)}円不足します。`;
+    if (gap > 0) verdict = `目標を${format(gap)}円上回ります。`;
+    result.textContent = [
+      `${format(count)}個の営業利益は${format(planned)}円。${verdict}`,
+      `目標に必要な販売数は最低${format(minimum)}個です。`,
+      `${format(minimum - 1)}個なら${format(profit(minimum - 1))}円、${format(minimum)}個なら${format(profit(minimum))}円です。`
+    ].join('\n');
+  });
+  form.hidden = false;
+})();
+</script>
 </body>
 </html>
