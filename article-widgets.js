@@ -249,7 +249,7 @@ const ARTICLES = {
   'cpa-dokugaku.html':             {label:"公認会計士", title:"公認会計士の独学を選ぶ前に｜教材・疑問・改正対応の点検シート", thumb:"images/study-quest-cpa-tax-category.webp", dialogue:false},
   'cpa-kigyoho-kikansekkei.html':  {label:"公認会計士", title:"株式会社の機関設計｜327条・328条と委員会型の例外を自作例で整理", thumb:'images/cpa-kigyoho-map.svg?v=20261102', dialogue:false},
   'cpa-subjects.html':             {label:"公認会計士", title:"会計士の財務会計論｜令和9年の形式と計算・理由をつなぐ自作例", thumb:"images/study-quest-cpa-tax-category.webp", dialogue:false},
-  'daigakusei-kojin-jigyo-fuyo.html': {label:'大学生向け',    title:'大学生の個人事業主、扶養の壁はアルバイトと違う？', thumb:'images/daigakusei-kojin-jigyo-fuyo-diagram.svg'},
+  'daigakusei-kojin-jigyo-fuyo.html': {label:'大学生向け',    title:'大学生の扶養、アルバイトと個人事業を掛け持ちしたら？', thumb:'images/daigakusei-kojin-jigyo-fuyo-diagram.svg'},
   'daigakusei-keizai-shikaku.html': {label:"大学生の資格学習", title:"経済・経営学部の資格選び｜授業・志望分野・受験条件で比べる", thumb:"images/article-diagrams/daigakusei-keizai-shikaku.svg?v=20261103", dialogue:false, hero:false},
   'daigakusei-nenkin.html':        {label:'大学生向け',       title:'大学生の国民年金「学生納付特例制度」とは？', thumb:'images/student-nenkin-strategy-map.svg'},
   'daigakusei-zeikin-yougo.html':  {label:'大学生向け',       title:'学生のための税金用語まるわかりガイド', thumb:'images/tax-calculation-flow-map.svg'},
@@ -3319,7 +3319,7 @@ function buildReadButton(){
 
 /* ── 記事検索インデックス（モーダルと結果ページで共用） ── */
 const SEARCH_INDEX_STATE = {entries:null, promise:null, ready:false, receivedIndex:false};
-const SEARCH_DATA_REVISION = '2c53a6f7b94ae3c04b5c89aee32b65fd5112c94433c04c8ee7c834301dd69515';
+const SEARCH_DATA_REVISION = '254c726df6de4d171099969f31df406575dc09d00998a3545399bc10a398d551';
 
 function normalizeSearchText(text){
   return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
