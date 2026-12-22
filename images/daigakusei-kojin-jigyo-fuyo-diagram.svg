@@ -1,50 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
-  <defs>
-    <style>text { font-family: 'Noto Sans JP','Hiragino Sans',sans-serif; }</style>
-  </defs>
-  <rect width="760" height="420" rx="12" fill="#F8FAFC"/>
-
-  <text x="380" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#1A202C">「所得」に至るまでの計算方法の違い</text>
-
-  <!-- アルバイト側 -->
-  <rect x="30" y="64" width="330" height="330" rx="10" fill="#EBF8FF" stroke="#BEE3F8" stroke-width="1.5"/>
-  <text x="195" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#2C5282">アルバイト（給与所得）</text>
-
-  <rect x="55" y="116" width="280" height="46" rx="8" fill="#ffffff" stroke="#CBD5E0"/>
-  <text x="195" y="144" text-anchor="middle" font-size="13" fill="#1A202C">収入（給与）</text>
-
-  <text x="195" y="185" text-anchor="middle" font-size="18" fill="#2C5282">−</text>
-
-  <rect x="55" y="196" width="280" height="52" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
-  <text x="195" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E40AF">給与所得控除</text>
-  <text x="195" y="236" text-anchor="middle" font-size="11.5" fill="#2563EB">（2026年分の最低額74万円）</text>
-
-  <text x="195" y="272" text-anchor="middle" font-size="18" fill="#2C5282">=</text>
-
-  <rect x="55" y="282" width="280" height="46" rx="8" fill="#1E40AF"/>
-  <text x="195" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">合計所得金額</text>
-
-  <text x="195" y="360" text-anchor="middle" font-size="12" fill="#2C5282">給与のみ・他の所得なしの場合</text>
-  <text x="195" y="380" text-anchor="middle" font-size="12" fill="#2C5282">→ 給与収入197万円で所得123万円</text>
-
-  <!-- 個人事業主側 -->
-  <rect x="400" y="64" width="330" height="330" rx="10" fill="#F0FFF4" stroke="#9AE6B4" stroke-width="1.5"/>
-  <text x="565" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#276749">個人事業主（事業所得）</text>
-
-  <rect x="425" y="116" width="280" height="46" rx="8" fill="#ffffff" stroke="#CBD5E0"/>
-  <text x="565" y="144" text-anchor="middle" font-size="13" fill="#1A202C">収入（売上）</text>
-
-  <text x="565" y="185" text-anchor="middle" font-size="18" fill="#276749">−</text>
-
-  <rect x="425" y="196" width="280" height="52" rx="8" fill="#FFFBEB" stroke="#F6E05E"/>
-  <text x="565" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#975A16">必要経費＋青色申告特別控除</text>
-  <text x="565" y="236" text-anchor="middle" font-size="11.5" fill="#B7791F">（自分で確保する必要あり・最大65万円）</text>
-
-  <text x="565" y="272" text-anchor="middle" font-size="18" fill="#276749">=</text>
-
-  <rect x="425" y="282" width="280" height="46" rx="8" fill="#276749"/>
-  <text x="565" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">合計所得金額</text>
-
-  <text x="565" y="360" text-anchor="middle" font-size="12" fill="#276749">白色申告だと控除の保証なし</text>
-  <text x="565" y="380" text-anchor="middle" font-size="12" fill="#276749">給与控除と同額ではない</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+<title id="title">給与と事業の所得を足す</title><desc id="desc">白色申告で経費の特例なし。給与所得26万円と事業所得40万円を足して合計所得金額66万円。</desc>
+<style>text{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;text-anchor:middle;font-weight:600}</style>
+<rect x="0" y="0" width="760" height="420" rx="16" fill="#f2f6fa"/>
+<text x="380" y="43" fill="#102d46" font-size="28">給与と事業の所得を足す</text>
+<text x="380" y="78" fill="#102d46" font-size="18">2026年分 ｜ 白色申告・経費の特例なし</text>
+<rect x="22" y="107" width="336" height="157" rx="16" fill="#dceafa"/>
+<text x="190" y="143" fill="#153c77" font-size="19">アルバイトの給与</text>
+<text x="190" y="189" fill="#153c77" font-size="18">給与100万円 − 控除74万円</text>
+<text x="190" y="234" fill="#153c77" font-size="21">給与所得 26万円</text>
+<rect x="402" y="107" width="336" height="157" rx="16" fill="#d5f3ea"/>
+<text x="570" y="143" fill="#075441" font-size="19">個人事業の売上</text>
+<text x="570" y="189" fill="#075441" font-size="18">売上50万円 − 経費10万円</text>
+<text x="570" y="234" fill="#075441" font-size="21">事業所得 40万円</text>
+<text x="380" y="195" fill="#102d46" font-size="28">＋</text>
+<rect x="22" y="310" width="716" height="94" rx="16" fill="#102d46"/>
+<text x="380" y="346" fill="#b0ece3" font-size="18">合計所得金額</text>
+<text x="380" y="381" fill="white" font-size="24">26万円 ＋ 40万円 ＝ 66万円</text>
 </svg>
