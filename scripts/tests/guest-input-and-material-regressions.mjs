@@ -437,3 +437,43 @@ assert.deepEqual(entryEvents, [['event','login','guest'], ['event','session_rest
 assert.doesNotMatch(source('initDashboard'), /['"](?:login|session_restore)['"]/);
 assert.match(html, /savedGuest === '1'.*continueAsGuest\(true\)/);
 console.log('PASS: production analytics, tab-only test switch, blocked storage and guest session events');
+
+// The streak mission must keep the same goal when today's first record is saved.
+const missionDay = '2027-01-01';
+const missionStore = new Map();
+const daily = context(['dmSeededRng','toLocalDateStr','generateDailyMissions','checkMissionDone',
+  'isStudyType','getDmAwarded','setDmAwarded','renderDailyMissions'], {
+  getTodayStr:()=>missionDay, allSelectedSubjects:()=>[], char:{gold:3}, sessions:[],
+  DM_AWARDED_KEY:'sq2_dm_awarded_', localStorage:{
+    getItem:key=>missionStore.get(key), setItem:(key,value)=>missionStore.set(key,value)
+  },
+  escHtml:String, saveAll(){}, updateGoldDisplay(){}
+});
+const dailyCard = daily.input('dailyMissionCard','');
+const streakMission = () => daily.box.generateDailyMissions(missionDay).find(m=>m.id==='streak');
+for(const [lastLoginDate,streak,target] of [[null,0,1],['2026-12-29',5,1],['2026-12-31',5,6]]){
+  Object.assign(daily.box.char,{lastLoginDate,streak});
+  assert.equal(streakMission().target,target);
+  assert.equal(daily.box.checkMissionDone(streakMission(),[]),false);
+  daily.box.renderDailyMissions();
+  assert.equal(daily.box.char.gold,3);
+}
+Object.assign(daily.box.char,{lastLoginDate:missionDay,streak:6});
+assert.equal(streakMission().target,6);
+daily.box.sessions.push({type:'study',date:'2026-12-31',amount:10});
+daily.box.renderDailyMissions();
+assert.equal(daily.box.char.gold,3);
+const timedStudy = {type:'study',date:missionDay,amount:0,amountSecs:15};
+daily.box.sessions.push(timedStudy);
+daily.box.renderDailyMissions();
+assert.match(dailyCard.innerHTML,/連続記録を6日にする/);
+assert.equal(daily.box.char.gold,13);
+daily.box.renderDailyMissions();
+daily.box.sessions.pop();
+daily.box.renderDailyMissions();
+assert.equal(daily.box.checkMissionDone(streakMission(),[]),false);
+daily.box.sessions.push(timedStudy);
+daily.box.renderDailyMissions();
+assert.equal(daily.box.char.gold,13);
+assert.deepEqual(Array.from(daily.box.getDmAwarded(missionDay)),['streak']);
+console.log('PASS: daily streak target, dated study and single reward across renders');
