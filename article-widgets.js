@@ -3149,7 +3149,7 @@ function enhanceArticleDisclosures(){
   document.querySelectorAll('details').forEach(details => {
     if(details.closest('.sq-toc-inline') || details.classList.contains('sq-faq-disclosure')) return;
     const summary = details.querySelector(':scope > summary');
-    if(!summary) return;
+    if(!summary || summary.classList.contains('sq-faq-question')) return;
     details.classList.add('sq-faq-disclosure');
   });
 }
@@ -5270,12 +5270,18 @@ function enhanceFAQAccordions(){
         answer.classList.add('sq-faq-answer');
         item.open = itemIndex === 0;
         summary.setAttribute('aria-expanded', item.open ? 'true' : 'false');
+        // The initial open also queues a toggle. Only count an opening requested via the summary.
+        let openingRequested = false;
+        summary.addEventListener('click', event => {
+          openingRequested = !event.defaultPrevented && !item.open;
+        });
         item.addEventListener('toggle', () => {
           summary.setAttribute('aria-expanded', item.open ? 'true' : 'false');
           if(item.open){
             closeOthers(item);
-            _gaEvent('faq_open', {article_id: PAGE, question: summary.textContent.trim()});
+            if(openingRequested) _gaEvent('faq_open', {article_id: PAGE, question: summary.textContent.trim()});
           }
+          openingRequested = false;
         });
         return;
       }
