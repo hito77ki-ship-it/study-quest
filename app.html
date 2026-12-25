@@ -14201,7 +14201,13 @@ function generateDailyMissions(dateStr){
       pool.push({ id:`subj_${s.key}`, text:`${s.name}を${t}分以上学習する`, type:'subj_time', subjKey:s.key, target:t, exp:20 });
     });
   }
-  pool.push({ id:'streak', text:`連続記録を${Math.max(1,(typeof char!=='undefined'?char.streak:0)+1)}日にする`, type:'streak', target:(typeof char!=='undefined'?char.streak:0)+1, exp:10 });
+  // 記録後の再描画では、今日すでに伸びた連続日数を再び増やさない。
+  const yesterday = new Date(dateStr + 'T12:00:00');
+  yesterday.setDate(yesterday.getDate() - 1);
+  const streak = Number(char.streak) || 0;
+  const streakTarget = char.lastLoginDate === dateStr ? Math.max(1, streak)
+    : char.lastLoginDate === toLocalDateStr(yesterday) ? streak + 1 : 1;
+  pool.push({ id:'streak', text:`連続記録を${streakTarget}日にする`, type:'streak', dateStr, target:streakTarget, exp:10 });
 
   const shuffledPool = [...pool].sort(() => rng()-0.5);
   return shuffledPool.slice(0,5);
@@ -14214,7 +14220,8 @@ function checkMissionDone(mission, todaySess){
     case 'exam_session': return todaySess.filter(s=>s.type==='exam').length >= mission.target;
     case 'multi_subj':   return new Set(todaySess.filter(s=>isStudyType(s)).map(s=>s.subject)).size >= mission.target;
     case 'subj_time':    return todaySess.filter(s=>isStudyType(s)&&s.subject===mission.subjKey).reduce((a,s)=>a+s.amount,0) >= mission.target;
-    case 'streak':       return (typeof char!=='undefined'?char.streak:0) >= mission.target;
+    case 'streak':       return char.lastLoginDate === mission.dateStr && char.streak >= mission.target
+                            && todaySess.some(s => s.date === mission.dateStr && isStudyType(s));
     default: return false;
   }
 }
@@ -21899,6 +21906,13 @@ const NEWS_READ_KEY = 'sq2_news_read';
 
 // ── アップデートログ（新しい順） ──
 const NEWS_ITEMS = [
+  {
+    id: 'v20261225_daily_streak',
+    date: '2026-12-25',
+    type: 'fix',
+    title: '連続記録のデイリーミッションを達成できるように修正しました',
+    desc: '今日の学習を記録すると目標も1日増えてしまう問題を修正しました。前日から続けるときは連続日数が1日伸びると達成になり、間が空いたときは1日目から始まります。'
+  },
   {
     id: 'v20261218_retire_dm',
     date: '2026-12-18',
