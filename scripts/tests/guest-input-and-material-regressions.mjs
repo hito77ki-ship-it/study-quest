@@ -442,7 +442,8 @@ console.log('PASS: production analytics, tab-only test switch, blocked storage a
 const missionDay = '2027-01-01';
 const missionStore = new Map();
 const daily = context(['dmSeededRng','toLocalDateStr','generateDailyMissions','checkMissionDone',
-  'isStudyType','getDmAwarded','setDmAwarded','renderDailyMissions'], {
+  'isStudyType','getDmAwarded','setDmAwarded','renderDailyMissions',
+  'exportData','importData','restoreDailyMissionAwards'], {
   getTodayStr:()=>missionDay, allSelectedSubjects:()=>[], char:{gold:3}, sessions:[],
   DM_AWARDED_KEY:'sq2_dm_awarded_', localStorage:{
     getItem:key=>missionStore.get(key), setItem:(key,value)=>missionStore.set(key,value)
@@ -477,3 +478,60 @@ daily.box.renderDailyMissions();
 assert.equal(daily.box.char.gold,13);
 assert.deepEqual(Array.from(daily.box.getDmAwarded(missionDay)),['streak']);
 console.log('PASS: daily streak target, dated study and single reward across renders');
+
+// Restore the same JSON into a browser without the original daily reward keys.
+let backupBlob;
+const fileInput = {click(){}};
+daily.box.document.createElement = tag => tag==='input' ? fileInput : {click(){}};
+daily.box.char.name = '動作確認用ゲスト';
+Object.assign(daily.box, {
+  Blob, URL:{createObjectURL(blob){backupBlob = blob; return 'blob:test';}},
+  selectedJobIds:['job'], selectedSubjectKeys:['s'], bosses:[], examGoals:[],
+  confirm:()=>true, initDashboard:daily.box.renderDailyMissions, showScreen(){}
+});
+async function loadBackup(data){
+  daily.box.importData();
+  await fileInput.onchange({target:{files:[new Blob([JSON.stringify(data)])]}});
+  assert.match(daily.alerts.at(-1),/インポート完了/);
+  assert.equal(daily.box.char.gold,data.char.gold);
+  daily.box.renderDailyMissions();
+  assert.equal(daily.box.char.gold,data.char.gold);
+}
+daily.box.setDmAwarded(missionDay,['streak','subj_previous']);
+daily.box.exportData();
+const backup = JSON.parse(await backupBlob.text());
+assert.deepEqual(backup.dailyMissionAwards,{date:missionDay,ids:['streak','subj_previous']});
+missionStore.clear();
+await loadBackup(backup);
+assert.deepEqual(Array.from(daily.box.getDmAwarded(missionDay)),['streak','subj_previous']);
+
+const legacy = {...backup, exportedAt:new Date(2027,0,1,0,30).toISOString()};
+delete legacy.dailyMissionAwards;
+missionStore.clear();
+await loadBackup({...legacy,dailyMissionAwards:{date:missionDay,ids:'invalid'}});
+assert.deepEqual(Array.from(daily.box.getDmAwarded(missionDay)),['streak']);
+missionStore.clear();
+await loadBackup(legacy);
+assert.deepEqual(Array.from(daily.box.getDmAwarded(missionDay)),['streak']);
+daily.box.sessions.push({type:'exam',date:missionDay,amount:120});
+daily.box.renderDailyMissions();
+assert.equal(daily.box.char.gold,13 + 15 + 25 + 30 + 50);
+daily.box.exportData();
+const complete = JSON.parse(await backupBlob.text());
+assert.ok(complete.dailyMissionAwards.ids.includes('all_done_bonus'));
+missionStore.clear();
+await loadBackup(complete);
+missionStore.clear();
+await loadBackup({...legacy,char:complete.char,sessions:complete.sessions});
+assert.ok(daily.box.getDmAwarded(missionDay).includes('all_done_bonus'));
+
+missionStore.clear();
+const yesterday = {...legacy, exportedAt:new Date(2026,11,31,23,30).toISOString(),
+  sessions:legacy.sessions.filter(s=>s.date!==missionDay)};
+await loadBackup({...yesterday,dailyMissionAwards:{date:'2026-12-31',ids:['streak']}});
+await loadBackup(yesterday);
+assert.equal(daily.box.getDmAwarded(missionDay).length,0);
+daily.box.sessions.push(timedStudy);
+daily.box.renderDailyMissions();
+assert.equal(daily.box.char.gold,yesterday.char.gold+10);
+console.log('PASS: JSON backup, same-day legacy rewards, all-done bonus and subsequent awards');
