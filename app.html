@@ -7571,8 +7571,10 @@ function migrateSessionTimestamps(){
 }
 
 function exportData(){
-  const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),char,sessions,selectedJobIds,selectedSubjectKeys,bosses,examGoals},null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study_quest_'+getTodayStr()+'.json';a.click();
+  const date = getTodayStr();
+  const dailyMissionAwards = {date, ids:getDmAwarded(date)};
+  const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),char,sessions,selectedJobIds,selectedSubjectKeys,bosses,examGoals,dailyMissionAwards},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study_quest_'+date+'.json';a.click();
 }
 function exportCSV(){
   const subjs=allSelectedSubjects();
@@ -7606,6 +7608,7 @@ function importData(){
       else if(data.boss) bosses=[{...data.boss, id:Date.now().toString()}];
       if(data.examGoals) examGoals=data.examGoals;
       else if(data.examGoal) examGoals=[{...data.examGoal, id:Date.now().toString()}];
+      restoreDailyMissionAwards(data);
       await saveAll();
       if(selectedJobIds.length>0&&selectedSubjectKeys.length>0&&char.name){initDashboard();showScreen('screen-dash');}
       else{buildJobGrid();showScreen('screen-job');}
@@ -14229,6 +14232,26 @@ function checkMissionDone(mission, todaySess){
 const DM_AWARDED_KEY = 'sq2_dm_awarded_';
 function getDmAwarded(dateStr){ try{ return JSON.parse(localStorage.getItem(DM_AWARDED_KEY+dateStr)||'[]'); }catch(e){ return []; } }
 function setDmAwarded(dateStr, ids){ try{ localStorage.setItem(DM_AWARDED_KEY+dateStr, JSON.stringify(ids)); }catch(e){} }
+
+function restoreDailyMissionAwards(data){
+  const today = getTodayStr();
+  const saved = data.dailyMissionAwards;
+  if(saved && saved.date !== today) return;
+  if(Array.isArray(saved?.ids) && saved.ids.every(id => typeof id === 'string')){
+    // 科目の切替で現在は表示されていない達成済みミッションも保持する。
+    setDmAwarded(today, [...new Set(saved.ids)]);
+    return;
+  }
+  // 旧形式は受領履歴を持たない。当日保存した所持金に含まれる達成分を初回描画前に復元する。
+  if(!Number.isFinite(data.char?.gold) || toLocalDateStr(new Date(data.exportedAt)) !== today) return;
+  const todaySess = sessions.filter(s => s.date === today);
+  if(!todaySess.length) return;
+  const missions = generateDailyMissions(today);
+  const done = missions.filter(m => checkMissionDone(m, todaySess)).map(m => m.id);
+  if(!done.length) return;
+  if(done.length === missions.length) done.push('all_done_bonus');
+  setDmAwarded(today, [...new Set([...getDmAwarded(today), ...done])]);
+}
 
 /* ────────────────────────────────────────
    アフィリエイト：おすすめスクール
@@ -21906,6 +21929,13 @@ const NEWS_READ_KEY = 'sq2_news_read';
 
 // ── アップデートログ（新しい順） ──
 const NEWS_ITEMS = [
+  {
+    id: 'v20261228_daily_reward_import',
+    date: '2026-12-28',
+    type: 'fix',
+    title: 'データの読み込みでデイリー報酬が重複する問題を修正しました',
+    desc: 'プロフィールで保存したデータを同じ日に別のブラウザで読み込むと、受け取ったデイリーミッションの報酬がもう一度加算されることがありました。所持金と一緒に当日の受け取り状況も引き継ぐようにしました。'
+  },
   {
     id: 'v20261225_daily_streak',
     date: '2026-12-25',
