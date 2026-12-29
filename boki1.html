@@ -34,7 +34,7 @@
   "description": "4科目の攻略順、公式発表の合格基準・第173回の結果、つまずきやすい落とし穴を整理しました。",
   "url": "https://study-quest.net/boki1.html",
   "datePublished": "2026-04-29",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-29",
   "author": {
     "@type": "Person",
     "name": "若葉",
@@ -118,6 +118,20 @@ details summary:active{background:var(--light);}
 .nav-cta:active,.app-cta a:active{transform:none;opacity:.75;}
 }
 @media(prefers-reduced-transparency:reduce){nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}}
+#score-practice{scroll-margin-top:116px;border-top:1px solid var(--sq-border,#CBD5E1);margin-top:16px;padding-top:16px}
+#score-practice h4{margin-bottom:8px}
+#score-practice .score-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#score-practice label{font-size:14px;font-weight:700}
+#score-practice input,#score-practice button{border:1px solid var(--sq-muted,#64748B);border-radius:8px;color:inherit;background:var(--sq-surface,#fff);min-height:44px;padding:8px 12px;font:inherit;line-height:1.5;scroll-margin-top:116px}
+#score-practice input{display:block;margin-top:4px;width:100%;font-size:16px;font-weight:400}
+#score-practice .score-actions{display:flex;flex-wrap:wrap;gap:10px}
+#score-practice button{font-size:14px;font-weight:700;cursor:pointer}
+#score-practice button[type=submit]{background:var(--sq-accent,#8CC63F);color:var(--sq-cta-text-strong,#10200A);border-color:transparent}
+#score-practice :is(input,button):focus-visible{outline:2px solid var(--sq-text,currentColor);outline-offset:3px}
+#score-error{margin:0;font-weight:700}
+#score-error:not(:empty){margin-top:12px}
+#score-result:not(:empty){display:block;margin-top:14px;padding:12px;white-space:pre-line;background:var(--sq-surface-soft,#F7FAFC);border-left:4px solid var(--sq-accent,#8CC63F);font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#score-practice{scroll-margin-top:170px}#score-practice .score-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -135,7 +149,7 @@ details summary:active{background:var(--light);}
   </div>
 
   <h1>日商簿記1級の独学合格ガイド｜4科目の得点条件と18か月の計画例</h1>
-  <p class="meta">更新日：2026年12月20日｜著者：若葉（関西の大学3回生・ITパスポート・基本情報技術者学習中／簿記1級は中断中）</p>
+  <p class="meta">更新日：2026年12月29日｜著者：若葉（関西の大学3回生・ITパスポート・基本情報技術者学習中／簿記1級は中断中）</p>
   <figure class="article-hero">
     <img src="images/study-quest-boki-category.webp" alt="簿記1級の独学合格ロードマップを表すStudy Questのカテゴリ画像" width="1200" height="675" loading="eager" decoding="async">
     <figcaption>簿記1級の学習範囲と合格までの道のりを、Study Questの冒険として整理します。</figcaption>
@@ -200,6 +214,76 @@ details summary:active{background:var(--light);}
     <details><summary style="cursor:pointer;padding:12px 0;font-weight:700">判定と翌週の復習例を見る</summary>
     <div style="padding:12px 16px"><p>どちらも合計70点です。図の例は全科目が10点以上ですが、今回の会計学は9÷25＝36％で、40％に届きません。商業簿記で5点多く取っても、会計学の条件は残ります。</p>
     <p>翌週は会計学の失点を一つ選び、仕訳の理由を説明できるか試します。ほかの点が同じで会計学が10点になれば、合計71点で両方の条件を満たします。</p></div></details>
+    <div id="score-practice" hidden>
+      <h4 id="score-title">4科目の点数を変えて、復習の優先順位を考える</h4>
+      <p>まずは例のまま確かめてください。次に商業簿記を21点、会計学を10点に変えると、同じ合計70点でも何が変わるでしょうか。</p>
+      <p id="score-hint"><a href="https://www.kentei.ne.jp/bookkeeping/class1/exam">日商の合格基準</a>（合計70％以上、各科目40％以上）を各25点満点の自作演習に当てはめます。各欄に0〜25の整数を入力してください。公式の合否判定には使えません。</p>
+      <form id="score-form" aria-labelledby="score-title" autocomplete="off" novalidate>
+        <div class="score-fields">
+          <label>商業簿記<input type="text" inputmode="numeric" value="22" aria-describedby="score-hint score-error" required></label>
+          <label>会計学<input type="text" inputmode="numeric" value="9" aria-describedby="score-hint score-error" required></label>
+          <label>工業簿記<input type="text" inputmode="numeric" value="20" aria-describedby="score-hint score-error" required></label>
+          <label>原価計算<input type="text" inputmode="numeric" value="19" aria-describedby="score-hint score-error" required></label>
+        </div>
+        <div class="score-actions">
+          <button type="submit">点数を確かめる</button>
+          <button type="reset">例に戻す</button>
+        </div>
+        <p id="score-error" role="alert"></p>
+        <output id="score-result" aria-live="polite" aria-atomic="true"></output>
+      </form>
+    </div>
+    <script>
+    (() => {
+      const form = document.getElementById('score-form');
+      const inputs = [...form.querySelectorAll('input')];
+      const error = document.getElementById('score-error');
+      const result = document.getElementById('score-result');
+      function clear() {
+        result.textContent = '';
+        error.textContent = '';
+        inputs.forEach(field => field.removeAttribute('aria-invalid'));
+      }
+      form.addEventListener('input', clear);
+      form.addEventListener('reset', clear);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        clear();
+        let total = 0;
+        let subjectGap = 0;
+        const gaps = [];
+        for (const field of inputs) {
+          const name = field.labels[0].textContent;
+          const raw = field.value.trim().replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 65248));
+          const score = Number(raw);
+          if (!/^\d+$/.test(raw) || score > 25) {
+            field.setAttribute('aria-invalid', 'true');
+            error.textContent = name + 'には0〜25の整数を入力してください。';
+            field.focus();
+            return;
+          }
+          total += score;
+          if (score < 10) {
+            subjectGap += 10 - score;
+            gaps.push(name + 'は' + score + '点（' + score * 4 + '％）で、あと' + (10 - score) + '点。');
+          }
+        }
+        const totalGap = Math.max(0, 70 - total);
+        const lines = [
+          '合計' + total + '点。' + (totalGap ? '70点まであと' + totalGap + '点。' : '70点以上です。'),
+          ...(gaps.length ? ['10点に届かない科目', ...gaps] : ['全科目が10点以上です。'])
+        ];
+        if (subjectGap && totalGap) {
+          lines.push('まず科目ごとの不足を補うと、合計も' + subjectGap + '点増えます。' +
+            (totalGap > subjectGap ? 'その後、合計であと' + (totalGap - subjectGap) + '点必要です。' : 'これで両方の条件を満たします。'));
+        } else if (!subjectGap && !totalGap) {
+          lines.push('両方の条件を満たしています。');
+        }
+        result.textContent = lines.join('\n');
+      });
+      document.getElementById('score-practice').hidden = false;
+    })();
+    </script>
   </section>
   <div class="topic-grid">
     <div class="topic-card"><div class="topic-card__tag">25点</div><div class="topic-card__title">商業簿記：連結・企業結合・本支店会計を復習する</div></div>
