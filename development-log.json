@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "entries": [
     {
       "id": "20261230-hojosho",
@@ -27,6 +27,10 @@
         {
           "label": "入金明細と売掛金元帳を見比べる",
           "url": "boki3-hojosho.html#customer-check"
+        },
+        {
+          "label": "挿絵と例題の追加（PR #574）",
+          "url": "https://github.com/hito77ki-ship-it/study-quest/pull/574"
         }
       ]
     },
