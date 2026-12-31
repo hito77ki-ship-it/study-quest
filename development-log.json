@@ -18,14 +18,16 @@
       "checks": [
         "医療費控除は所得の条件を変えると３万円から２万円になることを確認しました。",
         "敷地と指定率が同じでも、道路幅が変わると設問の延べ面積の上限が320㎡から400㎡になることを確認しました。",
-        "法定相続人を３人から２人に数え直すと、基礎控除額が4,800万円から4,200万円になることを確認しました。"
+        "法定相続人を３人から２人に数え直すと、基礎控除額が4,800万円から4,200万円になることを確認しました。",
+        "幅390pxと1,280pxの明暗で、トップの更新情報から３記事に移動し、６問の解答を開閉できることを確認しました。"
       ],
       "limits": "例題の人物、数値、土地は架空です。教材による学習効果は未測定です。",
       "reflection": "計算式が同じでも、資料のどの数字を使うかを決めるところから練習できます。",
       "links": [
         { "label": "医療費控除を計算する", "url": "fp3-tax.html#tax-practice" },
         { "label": "建ぺい率と容積率で建築案を判断する", "url": "fp3-realestate.html#building-ratio-practice" },
-        { "label": "相続人を数えて基礎控除を計算する", "url": "fp3-inheritance.html#inheritance-practice" }
+        { "label": "相続人を数えて基礎控除を計算する", "url": "fp3-inheritance.html#inheritance-practice" },
+        { "label": "３記事への練習の追加（PR #579）", "url": "https://github.com/hito77ki-ship-it/study-quest/pull/579" }
       ]
     },
     {
