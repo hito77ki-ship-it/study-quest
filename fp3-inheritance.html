@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://study-quest.net/screenshots/ogp/fp3-inheritance.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"FP3級 相続・事業承継｜法定相続分・相続税・贈与税を整理","image":"https://study-quest.net/screenshots/ogp/fp3-inheritance.png","description":"法定相続分、相続税の基礎控除、死亡保険金、贈与税の仕組みを順番に確認します。","url":"https://study-quest.net/fp3-inheritance.html","datePublished":"2026-05-09","dateModified":"2026-09-05","author":{"@type":"Person","name":"若葉","url":"https://study-quest.net/about.html"},"publisher":{"@type":"Organization","name":"スタディクエスト","url":"https://study-quest.net/"}}
+  {"@context":"https://schema.org","@type":"Article","headline":"FP3級 相続・事業承継｜法定相続分・相続税・贈与税を整理","image":"https://study-quest.net/screenshots/ogp/fp3-inheritance.png","description":"法定相続分、相続税の基礎控除、死亡保険金、贈与税の仕組みを順番に確認します。","url":"https://study-quest.net/fp3-inheritance.html","datePublished":"2026-05-09","dateModified":"2026-12-31","author":{"@type":"Person","name":"若葉","url":"https://study-quest.net/about.html"},"publisher":{"@type":"Organization","name":"スタディクエスト","url":"https://study-quest.net/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"相続税の基礎控除はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"相続税の基礎控除額は、3,000万円＋600万円×法定相続人の数です。正味の遺産額がこの基礎控除額を超えない場合、相続税はかかりません。"}},{"@type":"Question","name":"配偶者と子がいる場合の法定相続分は？","acceptedAnswer":{"@type":"Answer","text":"子がいる場合の主な法定相続分は、配偶者が2分の1、子の合計が2分の1です。子が複数いるときは、子の2分の1を人数分に分けます。"}},{"@type":"Question","name":"死亡保険金の非課税限度額は？","acceptedAnswer":{"@type":"Answer","text":"被相続人が保険料を負担した死亡保険金を相続人が受け取る場合、非課税限度額は500万円×法定相続人の数です。相続人以外が受け取る保険金には、この非課税の適用はありません。"}},{"@type":"Question","name":"贈与税の暦年課税と相続時精算課税の違いは？","acceptedAnswer":{"@type":"Answer","text":"暦年課税は、その年に受けた贈与の合計額から基礎控除額110万円を差し引く方法です。相続時精算課税は、一定の年齢・親族関係などの要件で選択でき、贈与者が亡くなったときに贈与財産を相続税の計算に加算する仕組みです。"}}]}
@@ -38,10 +38,12 @@
   <nav class="site-nav" aria-label="主要ナビゲーション"><div class="site-nav-inner"><a href="index.html">スタディクエスト</a><a class="cta" href="app.html">無料で始める</a></div></nav>
   <main class="container">
     <p class="breadcrumb"><a href="index.html">TOP</a> ＞ <a href="fp3.html">FP3級</a> ＞ 相続・事業承継</p>
-    <p class="meta">FP3級｜公開：2026年5月9日｜更新日：2026年9月5日</p>
+    <p class="meta">FP3級｜公開：2026年5月9日｜更新日：2026年12月31日</p>
     <h1>FP3級 相続・事業承継｜<br>法定相続分・相続税・贈与税を整理</h1>
     <p class="lead">相続は「誰が相続人か」、税金は「何を合計し、何を差し引くか」を分けて確認すると混乱しにくくなります。制度の数値は、国税庁の一次情報へ戻れる形で整理します。</p>
     <div class="tip"><strong>5秒まとめ：</strong>法定相続分は家族構成で確認し、相続税は基礎控除額と財産の扱いを順に確認します。贈与税には暦年課税と相続時精算課税の2方式があります。</div>
+
+    <p><a href="#inheritance-practice">法定相続人・基礎控除の計算練習へ</a></p>
 
     <h2>まずは法定相続分を家族構成で確認する</h2>
     <p>相続税の計算では、課税遺産総額を法定相続分どおりに取得したものと仮定して税額を計算する段階があります。主な組み合わせは次のとおりです。</p>
@@ -49,17 +51,45 @@
       <thead><tr><th>相続人の組み合わせ</th><th>主な法定相続分</th></tr></thead>
       <tbody>
         <tr><td>配偶者と子</td><td>配偶者 2分の1、子の合計 2分の1（子が複数なら人数分に分ける）</td></tr>
-        <tr><td>配偶者と父母（子がいない場合）</td><td>配偶者 3分の2、父母の合計 3分の1（人数分に分ける）</td></tr>
-        <tr><td>配偶者と兄弟姉妹（子も父母もいない場合）</td><td>配偶者 4分の3、兄弟姉妹の合計 4分の1（人数分に分ける）</td></tr>
+        <tr><td>配偶者と直系尊属（第1順位の相続人がいない場合）</td><td>配偶者 3分の2、直系尊属の合計 3分の1（父母と祖父母では近い世代を優先）</td></tr>
+        <tr><td>配偶者と兄弟姉妹（第1・第2順位の相続人がいない場合）</td><td>配偶者 4分の3、兄弟姉妹の合計 4分の1（各人の取り分は原則として均等）</td></tr>
       </tbody>
     </table>
-    <p class="source">出典：<a href="https://www.nta.go.jp/publication/pamph/koho/kurashi/html/05_5.htm" target="_blank" rel="noopener">国税庁「財産を相続したとき」</a>（2026年9月5日確認）</p>
+    <p>第1順位は子、第2順位は父母や祖父母などの直系尊属、第3順位は兄弟姉妹です。子や兄弟姉妹が先に亡くなっている場合、その子などが代わりに相続人になることがあります。</p>
+    <p class="source">参照資料（2026年12月31日確認） <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm" target="_blank" rel="noopener">国税庁「No.4132 相続人の範囲と法定相続分」</a></p>
 
     <h2>相続税は基礎控除から確認する</h2>
     <p>相続や遺贈で取得した財産などを合計し、債務・葬式費用・非課税財産などを差し引いた後、基礎控除額を超えるかを確認します。正味の遺産額が基礎控除額を超えない場合、相続税はかかりません。</p>
     <div class="tip"><strong>相続税の基礎控除額：</strong>3,000万円＋600万円×法定相続人の数</div>
     <p>養子がいるときに法定相続人の数へ含められる人数には、実子の有無による上限があります。式だけでなく、誰を人数に含めるのかも原典で確認しましょう。</p>
     <p class="source">出典：<a href="https://www.nta.go.jp/publication/pamph/koho/kurashi/html/05_5.htm" target="_blank" rel="noopener">国税庁「財産を相続したとき」</a>（2026年9月5日確認）</p>
+
+    <section aria-labelledby="inheritance-practice">
+      <h2 id="inheritance-practice" style="scroll-margin-top: 5rem">自作練習｜家族の中から基礎控除に数える人を選ぶ</h2>
+      <p>法定相続人に当たる人を選んでから、相続税の基礎控除額と課税遺産総額を計算します。</p>
+      <h3>問題</h3>
+      <p>Aさんが亡くなり、法律上の配偶者、実子2人、Aさんの母が残りました。正味の遺産額（課税価格の合計額）は5,100万円です。ほかに考慮する親族はおらず、相続放棄もありません。これは学習用の架空例です。</p>
+      <ol>
+        <li>法定相続人は誰で、何人ですか。</li>
+        <li>相続税の基礎控除額と、基礎控除を差し引いた課税遺産総額はいくらですか。</li>
+      </ol>
+      <details>
+        <summary>解答と計算手順を開く</summary>
+        <ol>
+          <li>法定相続人は<strong>配偶者と実子2人の計3人</strong>です。子が第1順位なので、第2順位の母は含めません。</li>
+          <li>基礎控除額は3,000万円＋600万円×3人＝<strong>4,800万円</strong>です。</li>
+          <li>課税遺産総額は5,100万円－4,800万円＝<strong>300万円</strong>です。この金額を出した後に、相続税額の計算へ進みます。</li>
+        </ol>
+      </details>
+      <h3>条件を変えてもう一問</h3>
+      <p>Aさんに子や孫などの直系卑属がいなかったとします。配偶者と母、正味の遺産額は同じです。法定相続人と基礎控除額、課税遺産総額はどう変わりますか。</p>
+      <details>
+        <summary>追加問題の解答を開く</summary>
+        <p>第1順位の相続人がいないので、法定相続人は<strong>配偶者と母の計2人</strong>です。基礎控除額は3,000万円＋600万円×2人＝<strong>4,200万円</strong>、課税遺産総額は5,100万円－4,200万円＝<strong>900万円</strong>です。</p>
+        <p>母は相続人に加わりますが、実子2人がいない設定なので、人数は3人から2人に減ります。遺産額が同じでも、基礎控除が600万円減る分、課税遺産総額は600万円増えます。</p>
+      </details>
+      <p class="source">参照資料（2026年12月31日確認） <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm" target="_blank" rel="noopener">国税庁「No.4132 相続人の範囲と法定相続分」</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm" target="_blank" rel="noopener">国税庁「No.4152 相続税の計算」</a></p>
+    </section>
 
     <h2>死亡保険金は条件つきで非課税限度額がある</h2>
     <p>被相続人が保険料を負担していた死亡保険金は、相続税の課税対象になります。ただし、受取人が相続人である場合は、すべての相続人が受け取った保険金の合計に対して非課税限度額が設けられています。</p>
