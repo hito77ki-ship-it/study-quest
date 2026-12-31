@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="canonical" href="https://study-quest.net/fp3-finance.html">
   <title>FP3級 金融資産運用｜債券・株式・投資信託・NISAを整理｜スタディクエスト</title>
-  <meta name="description" content="FP3級の金融資産運用を、債券価格と金利、PER・PBR、投資信託の分配金、NISAの現行制度に分け、一次情報リンク付きで整理します。">
+  <meta name="description" content="FP3級の債券・株式・投資信託・NISAを整理。株価が同じでも、利益や純資産が変わるとPER・PBRのどちらが動くかを自作例で計算します。">
   <meta property="og:title" content="FP3級 金融資産運用｜債券・株式・投資信託・NISAを整理">
-  <meta property="og:description" content="債券価格と金利、PER・PBR、投資信託の分配金、NISAを順番に確認します。">
+  <meta property="og:description" content="FP3級の債券・株式・投資信託・NISAを整理。株価が同じでも、利益や純資産が変わるとPER・PBRのどちらが動くかを自作例で計算します。">
   <meta property="og:url" content="https://study-quest.net/fp3-finance.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://study-quest.net/screenshots/ogp/fp3-finance.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"FP3級 金融資産運用｜債券・株式・投資信託・NISAを整理","image":"https://study-quest.net/screenshots/ogp/fp3-finance.png","description":"債券価格と金利、PER・PBR、投資信託の分配金、NISAを順番に確認します。","url":"https://study-quest.net/fp3-finance.html","datePublished":"2026-05-09","dateModified":"2026-09-05","author":{"@type":"Person","name":"若葉","url":"https://study-quest.net/about.html"},"publisher":{"@type":"Organization","name":"スタディクエスト","url":"https://study-quest.net/"}}
+  {"@context":"https://schema.org","@type":"Article","headline":"FP3級 金融資産運用｜債券・株式・投資信託・NISAを整理","image":"https://study-quest.net/screenshots/ogp/fp3-finance.png","description":"FP3級の債券・株式・投資信託・NISAを整理。株価が同じでも、利益や純資産が変わるとPER・PBRのどちらが動くかを自作例で計算します。","url":"https://study-quest.net/fp3-finance.html","datePublished":"2026-05-09","dateModified":"2026-12-31","author":{"@type":"Person","name":"若葉","url":"https://study-quest.net/about.html"},"publisher":{"@type":"Organization","name":"スタディクエスト","url":"https://study-quest.net/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"金利が上がると債券価格はどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"一般的に、金利が上昇すると債券の市場価格は下がり、金利が低下すると市場価格は上がる関係にあります。満期前に売却する場合は、価格変動による損失が生じることがあります。"}},{"@type":"Question","name":"NISAの年間投資枠と非課税保有限度額は？","acceptedAnswer":{"@type":"Answer","text":"つみたて投資枠は年間120万円、成長投資枠は年間240万円で、併用すると年間360万円です。非課税保有限度額の総枠は1,800万円で、うち成長投資枠は1,200万円が上限です。"}},{"@type":"Question","name":"PERとPBRは何を示す指標ですか？","acceptedAnswer":{"@type":"Answer","text":"PERは株価を1株当たり当期純利益で除した指標、PBRは株価を1株当たり純資産で除した指標です。どちらも株価の相対的な水準を確認するための指標の一つです。"}},{"@type":"Question","name":"投資信託の分配金と基準価額の関係は？","acceptedAnswer":{"@type":"Answer","text":"分配金は基準価額と独立して決まるものではなく、分配金が出た分だけ基準価額も下落する関係があります。分配の有無や額は、約款や規則に基づき運用会社が決定します。"}}]}
@@ -24,6 +24,7 @@
     .container{max-width:840px;margin:auto;padding:32px 24px 72px}.breadcrumb,.meta{font-size:13px;color:var(--sq-soft,#718096)}h1{font-size:clamp(26px,5vw,38px);line-height:1.32;letter-spacing:.01em;margin:20px 0 14px}h2{margin:44px 0 16px;padding-left:12px;border-left:3px solid var(--sq-accent,#8CC63F);font-size:clamp(21px,3vw,27px);line-height:1.45}p,li{font-size:16px;color:var(--sq-text-muted,#374151)}
     .lead,.tip,.warn{padding:17px 19px;border-radius:10px}.lead{background:var(--sq-surface-soft,#F7FAFC);font-size:17px}.tip{background:var(--sq-success-surface,#F0FFF4);border:1px solid var(--sq-success-border,#9AE6B4)}.warn{background:var(--sq-warning-surface,#FFFBEB);border:1px solid var(--sq-warning-border,#F6D365)}.source{font-size:13px;color:var(--sq-soft,#718096)}
     table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:11px;border-bottom:1px solid var(--sq-border,#E2E8F0);text-align:left;vertical-align:top}th{background:var(--sq-accent-soft,#EDF8DD);color:var(--sq-text,#1A202C)}details{margin:9px 0;border:1px solid var(--sq-border,#E2E8F0);border-radius:10px;padding:13px 15px;background:var(--sq-surface,#fff)}summary{font-weight:700;cursor:pointer}details p{margin:12px 0 2px}.related{margin-top:40px;padding:20px;border:1px solid var(--sq-border,#E2E8F0);border-radius:10px}.related h2{margin-top:0}footer{background:var(--sq-footer-bg,#111827);color:var(--sq-footer-text,#CBD5E1);padding:28px 24px;text-align:center;font-size:13px}footer a{color:var(--sq-footer-link,#D9F99D)}
+    #per-pbr-practice{scroll-margin-top:96px}
     @media(max-width:600px){.site-nav-inner{padding:12px 16px}.container{padding:25px 16px 56px}p,li{font-size:15px}th,td{padding:9px;font-size:14px}}
   </style>
 </head>
@@ -31,7 +32,7 @@
   <nav class="site-nav" aria-label="主要ナビゲーション"><div class="site-nav-inner"><a href="index.html">スタディクエスト</a><a class="cta" href="app.html">無料で始める</a></div></nav>
   <main class="container">
     <p class="breadcrumb"><a href="index.html">TOP</a> ＞ <a href="fp3.html">FP3級</a> ＞ 金融資産運用</p>
-    <p class="meta">FP3級｜公開：2026年5月9日｜更新日：2026年9月5日</p>
+    <p class="meta">FP3級｜公開：2026年5月9日｜更新日：2026年12月31日</p>
     <h1>FP3級 金融資産運用｜<br>債券・株式・投資信託・NISAを整理</h1>
     <p class="lead">金融商品の特徴を一括りにせず、「債券の価格変動」「株式の指標」「投資信託の分配」「NISAの制度」を分けて確認します。投資判断や個別商品の選択を勧める記事ではありません。</p>
     <div class="tip"><strong>5秒まとめ：</strong>債券は金利と市場価格の関係、株式はPER・PBRの分子と分母、投資信託は分配金と基準価額、NISAは投資枠と非課税保有限度額を対応させます。</div>
@@ -44,7 +45,29 @@
     <h2>PER・PBRは「株価を何で割るか」を対応させる</h2>
     <table><thead><tr><th>指標</th><th>計算の対応</th><th>示す関係</th></tr></thead><tbody><tr><td>PER（株価収益率）</td><td>株価 ÷ 1株当たり当期純利益</td><td>株価と利益（フロー）の関係</td></tr><tr><td>PBR（株価純資産倍率）</td><td>株価 ÷ 1株当たり純資産</td><td>株価と株主資本（ストック）の関係</td></tr></tbody></table>
     <p>PERとPBRは、どちらも株価の相対的な水準を確認するための指標の一つです。数値だけで投資判断を完結させず、利益・純資産の内容や比較する企業・時点も確認します。</p>
-    <p class="source">出典：<a href="https://www.jpx.co.jp/glossary/ka/73.html" target="_blank" rel="noopener">日本取引所グループ「株価収益率」</a>、<a href="https://www.jpx.co.jp/glossary/ka/74.html" target="_blank" rel="noopener">日本取引所グループ「株価純資産倍率」</a>（2026年9月5日確認）</p>
+    <p class="source">出典：<a href="https://www.jpx.co.jp/glossary/ka/73.html" target="_blank" rel="noopener">日本取引所グループ「株価収益率」</a>、<a href="https://www.jpx.co.jp/glossary/ka/74.html" target="_blank" rel="noopener">日本取引所グループ「株価純資産倍率」</a>（2026年12月31日確認）</p>
+
+    <section aria-labelledby="per-pbr-practice">
+      <h3 id="per-pbr-practice">自作練習　株価が同じなら、PERとPBRも同じ？</h3>
+      <p>次の表は、株価を1,200円にそろえ、利益と純資産の条件を一つずつ変えた架空の比較です。A・B・CそれぞれのPERとPBRを求め、AからB、BからCで動いた指標を説明してみましょう。</p>
+      <table>
+        <thead><tr><th scope="col">ケース</th><th scope="col">株価</th><th scope="col">1株利益</th><th scope="col">1株純資産</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>1,200円</td><td>80円</td><td>600円</td></tr>
+          <tr><th scope="row">B</th><td>1,200円</td><td>40円</td><td>600円</td></tr>
+          <tr><th scope="row">C</th><td>1,200円</td><td>40円</td><td>400円</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>解答と、指標が変わった理由を見る</summary>
+        <ul>
+          <li>AはPERが1,200 ÷ 80で<strong>15倍</strong>、PBRが1,200 ÷ 600で<strong>2倍</strong>です。</li>
+          <li>BはPERが1,200 ÷ 40で<strong>30倍</strong>、PBRは<strong>2倍</strong>です。Aから利益だけが半分になると、利益で割るPERだけが2倍になります。</li>
+          <li>CはPERが<strong>30倍</strong>、PBRが1,200 ÷ 400で<strong>3倍</strong>です。Bから純資産だけが減ると、純資産で割るPBRだけが上がります。</li>
+        </ul>
+        <p>倍率が動いたときは、株価が変わったのか、割る数が変わったのかを確かめます。この練習では両方の分母が正の値で、株価は一定です。</p>
+      </details>
+    </section>
 
     <h2>投資信託は分配金と基準価額をセットで見る</h2>
     <p>分配金は、投資信託の運用の結果得られた収益を、口数に応じて投資家へ分配するお金です。分配するか、いくら分配するかは、約款や規則に基づいて運用会社が決定します。</p>
